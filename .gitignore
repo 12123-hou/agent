@@ -1,0 +1,20 @@
+# 密钥与本地环境
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+
+# Python 缓存
+__pycache__/
+*.pyc
+*.pyo
+.mypy_cache/
+
+# 运行产物
+data/report.md
+data/report_react.md
+
+# IDE
+.idea/
+.vscode/

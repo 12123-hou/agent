@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>客服业务分析 Agent</title>
+<style>
+  :root {
+    --bg: #f4f5f7; --card: #ffffff; --field: #f9fafb; --text: #16181d; --muted: #667085;
+    --border: #e4e7ec; --hover: #f2f4f7; --accent: #2458d6; --accent-hover: #1c46ad;
+    --ok: #0a7a52; --ok-bg: #e7f6ef; --warn: #9a5b00; --warn-bg: #fdf3e1;
+    --danger: #b42318; --danger-bg: #fdecea; --shadow: 0 1px 2px rgba(16,24,40,.05);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #101216; --card: #181b21; --field: #12151a; --text: #e8eaee; --muted: #98a2b3;
+      --border: #2a2f3a; --hover: #222732; --accent: #5b8def; --accent-hover: #7aa2f4;
+      --ok: #4ade9f; --ok-bg: #12291f; --warn: #f5b955; --warn-bg: #2c2212;
+      --danger: #f97066; --danger-bg: #2d1715; --shadow: none;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    font-size: 14px; line-height: 1.6; -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 28px 20px 40px; }
+  header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 22px; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .logo { width: 40px; height: 40px; border-radius: 10px; background: var(--accent); display: grid; place-items: center; flex: none; }
+  .logo svg { display: block; }
+  h1 { font-size: 19px; font-weight: 600; margin: 0 0 2px; letter-spacing: .2px; }
+  .sub { color: var(--muted); font-size: 13px; margin: 0; }
+  .top-right { display: flex; align-items: center; gap: 10px; padding-top: 4px; }
+  .pill { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; padding: 4px 10px; border-radius: 999px; background: var(--ok-bg); color: var(--ok); border: 1px solid transparent; white-space: nowrap; }
+  .pill.warn { background: var(--warn-bg); color: var(--warn); }
+  .pill.err { background: var(--danger-bg); color: var(--danger); }
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+  .doclink { color: var(--muted); font-size: 13px; text-decoration: none; border-bottom: 1px dashed var(--border); }
+  .doclink:hover { color: var(--text); }
+
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  @media (min-width: 920px) { .layout { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; } }
+
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; box-shadow: var(--shadow); }
+  .card-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 10px; }
+  .card-head h2 { font-size: 14px; font-weight: 600; margin: 0; }
+  .count { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .count.over { color: var(--danger); }
+
+  textarea {
+    width: 100%; min-height: 230px; resize: vertical; display: block;
+    background: var(--field); color: var(--text); border: 1px solid var(--border); border-radius: 10px;
+    padding: 12px 14px; font: inherit; line-height: 1.7; outline: none;
+  }
+  textarea:focus { border-color: var(--accent); }
+  textarea::placeholder { color: var(--muted); opacity: .75; }
+
+  .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px; }
+  .btn {
+    appearance: none; border: 1px solid var(--border); background: transparent; color: var(--text);
+    font: inherit; font-size: 13px; padding: 6px 12px; border-radius: 8px; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px; transition: background .15s, border-color .15s;
+  }
+  .btn:hover { background: var(--hover); }
+  .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .btn.primary { width: 100%; background: var(--accent); border-color: var(--accent); color: #fff; font-size: 14px; font-weight: 500; padding: 11px 14px; border-radius: 10px; }
+  .btn.primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+  .btn.primary:disabled { opacity: .6; cursor: not-allowed; }
+  .file-btn { position: relative; overflow: hidden; }
+  .file-btn input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+
+  details.adv { margin-bottom: 12px; border: 1px dashed var(--border); border-radius: 10px; padding: 8px 12px; }
+  details.adv summary { cursor: pointer; font-size: 12px; color: var(--muted); }
+  details.adv input { width: 100%; margin-top: 8px; padding: 7px 10px; font: inherit; font-size: 13px; border: 1px solid var(--border); border-radius: 8px; background: var(--field); color: var(--text); outline: none; }
+  details.adv input:focus { border-color: var(--accent); }
+
+  .error { margin: 10px 0 0; padding: 8px 10px; border-radius: 8px; background: var(--danger-bg); color: var(--danger); font-size: 13px; }
+  .hint { margin: 12px 0 0; font-size: 12px; color: var(--muted); }
+  kbd { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; border: 1px solid var(--border); border-bottom-width: 2px; border-radius: 4px; padding: 0 4px; background: var(--field); }
+
+  .spinner { width: 14px; height: 14px; border: 2px solid rgba(255,255,255,.35); border-top-color: #fff; border-radius: 50%; animation: spin .7s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .spinner { animation: none; } }
+
+  .empty { border: 1px dashed var(--border); border-radius: 12px; padding: 34px 22px; text-align: center; color: var(--muted); }
+  .empty strong { display: block; color: var(--text); font-weight: 500; margin-bottom: 6px; font-size: 14px; }
+  .steps { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 16px; }
+  .step { font-size: 12px; padding: 4px 10px; border-radius: 999px; background: var(--field); border: 1px solid var(--border); color: var(--muted); }
+
+  .meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .chip { font-size: 12px; padding: 3px 10px; border-radius: 999px; background: var(--field); border: 1px solid var(--border); color: var(--muted); font-variant-numeric: tabular-nums; }
+  .banner { display: flex; gap: 8px; align-items: flex-start; font-size: 13px; background: var(--warn-bg); color: var(--warn); border-radius: 10px; padding: 9px 12px; margin-bottom: 12px; }
+  .banner b { font-weight: 600; }
+
+  .report h1 { font-size: 18px; margin: 2px 0 14px; }
+  .report h2 { font-size: 13px; font-weight: 600; color: var(--muted); margin: 18px 0 8px; padding-left: 9px; border-left: 3px solid var(--accent); line-height: 1.3; }
+  .report ul, .report ol { margin: 0; padding-left: 20px; }
+  .report li { margin: 4px 0; }
+  .report p { margin: 6px 0; }
+  .report blockquote { margin: 16px 0 0; padding: 8px 12px; background: var(--field); border-radius: 8px; color: var(--muted); font-size: 12px; }
+  .pri { display: inline-block; font-size: 11px; font-weight: 600; padding: 0 6px; border-radius: 4px; margin-right: 4px; line-height: 1.7; }
+  .pri.p1 { background: var(--danger-bg); color: var(--danger); }
+  .pri.p2 { background: var(--warn-bg); color: var(--warn); }
+  .pri.p3 { background: var(--ok-bg); color: var(--ok); }
+  .pri.p4 { background: var(--field); color: var(--muted); border: 1px solid var(--border); }
+
+  .actions { display: flex; gap: 8px; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border); }
+
+  footer { margin-top: 22px; color: var(--muted); font-size: 12px; text-align: center; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <div class="logo" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4 3.5V16h-.5A1.5 1.5 0 0 1 4 14.5z"/>
+          <path d="M8.5 8.5h7M8.5 11.5h4.5"/>
+        </svg>
+      </div>
+      <div>
+        <h1>客服业务分析 Agent</h1>
+        <p class="sub">粘贴一段客服对话，自动抽取信息、识别风险、检测 SLA，产出结构化报告与待办清单</p>
+      </div>
+    </div>
+    <div class="top-right">
+      <span class="pill" id="modePill"><span class="dot"></span><span id="modeText">连接中…</span></span>
+      <a class="doclink" href="/docs" target="_blank" rel="noopener">接口文档</a>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="card" aria-label="输入客服对话">
+      <div class="card-head">
+        <h2>客服对话原文</h2>
+        <span class="count" id="count">0 / 20000</span>
+      </div>
+      <label for="text" class="sr-only">客服对话原文</label>
+      <textarea id="text" placeholder="例如：&#10;客户：我在你们这里买的耳机，订单号 202606120087，花了 899 元，用了三天就坏了！我要投诉！"></textarea>
+
+      <div class="toolbar">
+        <button class="btn" id="btnSample" type="button">填入示例工单</button>
+        <label class="btn file-btn">上传 txt / md 文件
+          <input id="file" type="file" accept=".txt,.md,.log,text/plain">
+        </label>
+        <button class="btn" id="btnClear" type="button">清空</button>
+      </div>
+
+      <details class="adv">
+        <summary>高级：接口访问密钥（服务端开启鉴权时填写）</summary>
+        <input id="apiKey" type="password" placeholder="X-API-Key" autocomplete="off">
+      </details>
+
+      <button class="btn primary" id="run" type="button">
+        <span class="spinner" id="spinner" hidden></span>
+        <span id="runLabel">开始分析</span>
+      </button>
+      <p class="error" id="error" role="alert" hidden></p>
+      <p class="hint">不配置模型 Key 也能用（离线规则模式），报告会标注数据来源。快捷键 <kbd>Ctrl</kbd> + <kbd>Enter</kbd> 提交。</p>
+    </section>
+
+    <section class="card" aria-label="分析结果" aria-live="polite">
+      <div class="empty" id="empty">
+        <strong>分析结果会显示在这里</strong>
+        提交后，Agent 会自主决定调用哪些工具（信息抽取 / 风险识别 / SLA 检测），再汇总成报告。
+        <div class="steps">
+          <span class="step">1. 信息抽取</span>
+          <span class="step">2. 风险识别</span>
+          <span class="step">3. SLA 检测</span>
+          <span class="step">4. 报告 + 待办</span>
+        </div>
+      </div>
+
+      <div id="result" hidden>
+        <div class="meta" id="meta"></div>
+        <div class="banner" id="banner" hidden></div>
+        <article class="report" id="report"></article>
+        <div class="actions">
+          <button class="btn" id="btnCopy" type="button">复制 Markdown</button>
+          <button class="btn" id="btnDownload" type="button">下载 .md</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>零框架手写 Agent · 3 个独立 Skill · 自主规划工具调用 · 失败自动降级到规则兜底</footer>
+</div>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var state = { maxChars: 20000, report: '' };
+
+  var SAMPLE = [
+    '【工单编号】WF-20260612-0087',
+    '【来源】App 在线客服',
+    '【时间】2026-06-12 14:20',
+    '',
+    '客户：我在你们这里买的耳机，订单号 202606120087，花了 899 元，用了三天就坏了！',
+    '客服：您好，很抱歉给您带来不好的体验，请问具体是什么问题呢？',
+    '客户：左耳完全没声音了！我昨天就反馈过，等了 24 小时都没人处理，太差了！我要投诉你们，再不解决我就去消协曝光！',
+    '客服：非常抱歉，我马上帮您加急处理，一定给您换新！',
+    '客户：你们上次也说马上，结果等了一天。这次别再骗我了。',
+    '',
+    '【补充记录 14:55】客户情绪激动，拒绝提供更多信息，要求 30 分钟内给答复。'
+  ].join('\n');
+
+  function escapeHtml(s) {
+    return s.replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function inline(s) {
+    var priMap = { '紧急': 1, '高': 2, '中': 3, '常规': 4 };
+    return escapeHtml(s)
+      .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+      .replace(/\[(紧急|高|中|常规)\]/g, function (_, t) {
+        return '<span class="pri p' + priMap[t] + '">' + t + '</span>';
+      });
+  }
+
+  function mdToHtml(md) {
+    var out = [], list = null;
+    function closeList() { if (list) { out.push(list === 'ul' ? '</ul>' : '</ol>'); list = null; } }
+    md.split('\n').forEach(function (raw) {
+      var line = raw.replace(/\s+$/, ''), m;
+      if (!line.trim()) { closeList(); return; }
+      if ((m = line.match(/^#\s+(.*)/))) { closeList(); out.push('<h1>' + inline(m[1]) + '</h1>'); }
+      else if ((m = line.match(/^##\s+(.*)/))) { closeList(); out.push('<h2>' + inline(m[1]) + '</h2>'); }
+      else if ((m = line.match(/^[-*]\s+(.*)/))) {
+        if (list !== 'ul') { closeList(); out.push('<ul>'); list = 'ul'; }
+        out.push('<li>' + inline(m[1]) + '</li>');
+      } else if ((m = line.match(/^\d+[.、]\s*(.*)/))) {
+        if (list !== 'ol') { closeList(); out.push('<ol>'); list = 'ol'; }
+        out.push('<li>' + inline(m[1]) + '</li>');
+      } else if ((m = line.match(/^>\s?(.*)/))) { closeList(); out.push('<blockquote>' + inline(m[1]) + '</blockquote>'); }
+      else { closeList(); out.push('<p>' + inline(line) + '</p>'); }
+    });
+    closeList();
+    return out.join('\n');
+  }
+
+  function updateCount() {
+    var len = $('text').value.length;
+    $('count').textContent = len + ' / ' + state.maxChars;
+    $('count').classList.toggle('over', len > state.maxChars);
+  }
+
+  function setMode(mode) {
+    var pill = $('modePill'), txt = $('modeText');
+    pill.classList.remove('warn', 'err');
+    if (mode === 'online') { txt.textContent = '在线 · 模型驱动'; }
+    else if (mode === 'offline') { txt.textContent = '离线演示模式'; pill.classList.add('warn'); }
+    else { txt.textContent = '服务未连接'; pill.classList.add('err'); }
+  }
+
+  function showError(msg) {
+    var el = $('error');
+    if (!msg) { el.hidden = true; el.textContent = ''; return; }
+    el.textContent = msg; el.hidden = false;
+  }
+
+  function setLoading(on) {
+    $('run').disabled = on;
+    $('spinner').hidden = !on;
+    $('runLabel').textContent = on ? 'Agent 分析中…' : '开始分析';
+  }
+
+  function render(data) {
+    state.report = data.report || '';
+    $('empty').hidden = true;
+    $('result').hidden = false;
+
+    var meta = $('meta');
+    meta.innerHTML = '';
+    function chip(text) { var s = document.createElement('span'); s.className = 'chip'; s.textContent = text; meta.appendChild(s); }
+    chip(data.mode === 'online' ? '模式：在线模型分析' : '模式：离线规则分析');
+    chip('耗时 ' + data.elapsed_ms + ' ms');
+
+    var banner = $('banner');
+    if (data.degraded) {
+      banner.hidden = false;
+      banner.innerHTML = '<b>提示</b><span>本次结果含规则兜底成分（未配置模型 Key 或模型调用失败），建议人工复核后再使用。</span>';
+    } else {
+      banner.hidden = true;
+    }
+
+    $('report').innerHTML = mdToHtml(state.report);
+    $('btnCopy').textContent = '复制 Markdown';
+  }
+
+  function parseError(status, body) {
+    if (body && body.detail) {
+      if (typeof body.detail === 'string') return body.detail;
+      if (Array.isArray(body.detail) && body.detail[0] && body.detail[0].msg) return '输入校验失败：' + body.detail[0].msg;
+    }
+    return '请求失败（HTTP ' + status + '）';
+  }
+
+  function run() {
+    var text = $('text').value.trim();
+    if (!text) { showError('请先输入或上传一段客服对话'); $('text').focus(); return; }
+    if (text.length > state.maxChars) { showError('文本超过 ' + state.maxChars + ' 字符上限，请删减后再试'); return; }
+    showError('');
+    setLoading(true);
+
+    var headers = { 'Content-Type': 'application/json' };
+    var key = $('apiKey').value.trim();
+    if (key) headers['X-API-Key'] = key;
+
+    fetch('/api/analyze', { method: 'POST', headers: headers, body: JSON.stringify({ text: text }) })
+      .then(function (res) {
+        return res.json().catch(function () { return null; }).then(function (body) {
+          if (!res.ok) throw new Error(parseError(res.status, body));
+          return body;
+        });
+      })
+      .then(render)
+      .catch(function (err) {
+        showError(err && err.message ? err.message : '请求失败，请确认服务已启动');
+      })
+      .then(function () { setLoading(false); });
+  }
+
+  $('text').addEventListener('input', updateCount);
+  $('text').addEventListener('keydown', function (e) {
+    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); run(); }
+  });
+  $('btnSample').addEventListener('click', function () {
+    $('text').value = SAMPLE; updateCount(); showError(''); $('text').focus();
+  });
+  $('btnClear').addEventListener('click', function () {
+    $('text').value = ''; updateCount(); showError('');
+  });
+  $('file').addEventListener('change', function (e) {
+    var f = e.target.files && e.target.files[0];
+    if (!f) return;
+    if (f.size > 1024 * 1024) { showError('文件超过 1MB 上限'); e.target.value = ''; return; }
+    var reader = new FileReader();
+    reader.onload = function () { $('text').value = String(reader.result || ''); updateCount(); showError(''); };
+    reader.onerror = function () { showError('文件读取失败，请确认是 UTF-8 文本文件'); };
+    reader.readAsText(f, 'utf-8');
+    e.target.value = '';
+  });
+  $('run').addEventListener('click', run);
+  $('btnCopy').addEventListener('click', function () {
+    var btn = $('btnCopy');
+    function done() { btn.textContent = '已复制'; setTimeout(function () { btn.textContent = '复制 Markdown'; }, 1500); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(state.report).then(done, function () { showError('复制失败，请手动选择报告文本复制'); });
+    } else { showError('当前环境不支持自动复制，请手动选择报告文本复制'); }
+  });
+  $('btnDownload').addEventListener('click', function () {
+    if (!state.report) return;
+    var blob = new Blob([state.report], { type: 'text/markdown;charset=utf-8' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = '客服工单分析报告.md';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  });
+
+  fetch('/health').then(function (r) { return r.json(); }).then(function (h) {
+    if (h && h.max_text_chars) state.maxChars = h.max_text_chars;
+    setMode(h && h.mode);
+    updateCount();
+  }).catch(function () { setMode('error'); });
+})();
+</script>
+</body>
+</html>

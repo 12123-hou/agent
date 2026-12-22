@@ -1,0 +1,49 @@
+# Render Blueprint —— 一键部署「客服业务分析 Agent」Docker Web Service
+#
+# 用法：
+#   1. 把 agent_demo/ 推到 GitHub / GitLab 仓库（不要提交 .env）
+#   2. Render 控制台 → New → Blueprint → 选择该仓库
+#   3. Render 读取本文件，弹出 LLM_API_KEY（和可选 SERVICE_API_KEY）让你填写
+#   4. 部署完成后，把分配的 https://<name>.onrender.com 链接发给面试官
+#
+# 说明：
+#   - plan: free 闲置 15 分钟后会休眠，首次访问需冷启动 30~60 秒，属正常现象
+#   - SERVICE_API_KEY 留空 = 公开访问（方便演示）；填写后页面用「高级」里的密钥才能调用
+#   - 应用监听 Render 注入的 $PORT（Dockerfile 的 CMD 已做 ${PORT:-8000} 兜底）
+
+services:
+  - type: web
+    name: cs-agent-api
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      # ---- 模型配置（OpenAI 兼容端点：DeepSeek / 通义 / 智谱 / 本地 vLLM）----
+      - key: LLM_API_KEY
+        sync: false
+      - key: LLM_BASE_URL
+        value: https://api.deepseek.com/v1
+      - key: LLM_MODEL
+        value: deepseek-chat
+      - key: LLM_TIMEOUT
+        value: "20"
+      - key: LLM_MAX_RETRIES
+        value: "2"
+
+      # ---- 服务参数 ----
+      - key: MAX_CONCURRENCY
+        value: "2"
+      - key: REQUEST_TIMEOUT
+        value: "120"
+      - key: MAX_TEXT_CHARS
+        value: "20000"
+      - key: MAX_FILE_BYTES
+        value: "1048576"
+
+      # ---- 可选：接口访问密钥（留空 = 免鉴权）----
+      - key: SERVICE_API_KEY
+        sync: false

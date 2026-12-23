@@ -90,10 +90,20 @@ def plan_online(
             }
         )
         for tc in msg.tool_calls:
-            # json.loads 返回 Any，显式收窄为 dict，避免类型污染到整个 calls 列表
-            args: dict[str, Any] = json.loads(tc.function.arguments or "{}")
+            # 模型可能输出非法 JSON 或不是对象的参数；解析失败时降级为空参数，
+            # 由 run_skill 兜底、run_agent 回退原文，不让主流程崩溃
+            fallback = False
+            try:
+                parsed = json.loads(tc.function.arguments or "{}")
+                if isinstance(parsed, dict):
+                    args: dict[str, Any] = parsed
+                else:
+                    args, fallback = {}, True
+            except (json.JSONDecodeError, TypeError):
+                print(f"  [容错] 工具 {tc.function.name} 参数不是合法 JSON，降级为空参数")
+                args, fallback = {}, True
             calls.append(
-                {"id": tc.id, "name": tc.function.name or "", "args": args}
+                {"id": tc.id, "name": tc.function.name or "", "args": args, "fallback": fallback}
             )
     return calls, msg.content or ""
 
@@ -193,6 +203,8 @@ def run_agent(text: str, verbose: bool = True) -> str:
             tool_text = str(args.get("text", text))
             print(f"  [执行] 调用 Skill: {name}")
             result = run_skill(name, tool_text)
+            if c.get("fallback") and isinstance(result, dict):
+                result["_degraded"] = True  # 参数解析降级也要让下游看到
             results[name] = result
             done.add(name)
 

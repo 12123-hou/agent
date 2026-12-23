@@ -110,7 +110,7 @@ def build_report(results: dict[str, dict[str, Any]]) -> str:
     lines = ["# 客服工单分析报告", ""]
     lines.append("## 一、关键信息")
     lines.append(f"- 订单号：{', '.join(info.get('order_ids') or []) or '未识别'}")
-    lines.append(f"- 涉及金额：{', '.join(info.get('amounts') or []) or '未识别'} 元")
+    lines.append(f"- 涉及金额：{', '.join((a if any(u in a for u in ('元', '¥', '￥')) else a + ' 元') for a in map(str, info.get('amounts') or [])) or '未识别'}")
     lines.append(f"- 客户诉求：{info.get('customer_intent') or '未识别'}")
     lines.append("")
     lines.append("## 二、风险识别")

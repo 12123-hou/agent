@@ -165,6 +165,7 @@ def run_agent(text: str, verbose: bool = True) -> str:
     results: dict[str, dict[str, Any]] = {}
     done: set[str] = set()
     messages: list[dict[str, Any]] = []
+    plan_fallback = False  # 规划层整体失败后，后续步骤不再反复请求模型
 
     if is_online():
         messages = [
@@ -179,18 +180,26 @@ def run_agent(text: str, verbose: bool = True) -> str:
         # 先统一声明 calls 类型：两个分支若各自推断，元素类型会被合并成
         # Any | str | dict[str, str]，导致下游 name 不可哈希。显式标注可消除。
         calls: list[dict[str, Any]] = []
-        if is_online():
-            calls, final_text = plan_online(messages)
-            if not calls:
-                print("  [规划] 信息已充分，收尾输出报告")
-                break
-            names = [str(c["name"]) for c in calls]
-        else:
+        if is_online() and not plan_fallback:
+            try:
+                calls, final_text = plan_online(messages)
+                if not calls:
+                    print("  [规划] 信息已充分，收尾输出报告")
+                    break
+                names = [str(c["name"]) for c in calls]
+            except Exception as exc:
+                print(f"  [容错] 规划阶段模型调用失败({type(exc).__name__}: {exc})，切换离线规划器")
+                plan_fallback = True
+
+        if plan_fallback or not is_online():
             names = plan_offline(text, done)
             if not names:
                 print("  [规划] 信息已充分，收尾输出报告")
                 break
-            calls = [{"name": n, "args": {"text": text}} for n in names]
+            calls = [
+                {"name": n, "args": {"text": text}, "fallback": plan_fallback}
+                for n in names
+            ]
 
         print(f"  [规划] 决定调用：{', '.join(names)}")
 
@@ -208,7 +217,7 @@ def run_agent(text: str, verbose: bool = True) -> str:
             results[name] = result
             done.add(name)
 
-            if is_online():
+            if is_online() and not plan_fallback:
                 # 把工具结果回填给模型，供下一轮规划参考
                 messages.append(
                     {

@@ -1,0 +1,302 @@
+[
+  {
+    "id": "E001",
+    "category": "高危投诉",
+    "text": "客户：订单号 202606120087，花了 899 元，等了 24 小时还没发货，我要投诉并曝光你们！\n客服：马上给您处理，别着急。",
+    "expected": {"order_ids": ["202606120087"], "amounts": ["899"], "emotion_level": "高", "escalation_risk": true, "sla_overdue": true, "promise_break": true}
+  },
+  {
+    "id": "E002",
+    "category": "普通咨询",
+    "text": "客户：你好，想问下你们支持七天无理由退货吗？\n客服：支持的，签收后七天内可申请，需要保持商品完好。",
+    "expected": {"order_ids": [], "amounts": [], "emotion_level": "低", "escalation_risk": false, "sla_overdue": false, "promise_break": false}
+  },
+  {
+    "id": "E003",
+    "category": "物流催促",
+    "text": "客户：订单号 202611080031，买了 299 元的耳机，等了 3 小时还没物流更新，有点生气，麻烦查一下。\n客服：稍等，我帮您核实。",
+    "expected": {"order_ids": ["202611080031"], "amounts": ["299"], "emotion_level": "中", "escalation_risk": false, "sla_overdue": true, "promise_break": false}
+  },
+  {
+    "id": "E004",
+    "category": "退款退货",
+    "text": "客户：订单号 202611080032，买了 500 元的耳机，我要退货退款。\n客服：稍等，我帮您核实。",
+    "expected": {"order_ids": ["202611080032"], "amounts": ["500"], "emotion_level": "中", "escalation_risk": false, "sla_overdue": false, "promise_break": false}
+  },
+  {
+    "id": "E005",
+    "category": "高危投诉",
+    "text": "客户：订单号 202606150011，花了 1299 元，我要找律师，你们这是欺诈！\n客服：先生请冷静，我们核实一下。",
+    "expected": {"order_ids": ["202606150011"], "amounts": ["1299"], "emotion_level": "高", "escalation_risk": true, "sla_overdue": false, "promise_break": false}
+  },
+  {
+    "id": "E006",
+    "category": "高危投诉",
+    "text": "客户：等了 2 天没人管，我要向消协举报，差评到底！\n客服：非常抱歉，我们马上跟进。",
+    "expected": {"order_ids": [], "amounts": [], "emotion_level": "高", "escalation_risk": true, "sla_overdue": true, "promise_break": true}
+  },
+  {
+    "id": "E007",
+    "category": "高危投诉",
+    "text": "客户：订单号 202607030045，买了 268 元的保温杯，客服态度太差还骂人，我要投诉你们主管！\n客服：稍等，我帮您转接。",
+    "expected": {"order_ids": ["202607030045"], "amounts": ["268"], "emotion_level": "高", "escalation_risk": true, "sla_overdue": false, "promise_break": false}
+  },
+  {
+    "id": "E008",
+    "category": "高危投诉",
+    "text": "客户：骗人！宣传说当天发，结果等了 36 小时，我要曝光到网上！\n客服：马上给您处理。",
+    "expected": {"order_ids": [], "amounts": [], "emotion_level": "高", "escalation_risk": true, "sla_overdue": true, "promise_break": true}
+  },
+  {
+    "id": "E009",
+    "category": "高危投诉",
+    "text": "客户：订单号 202607180092，花了 4500 元，再不解决我就起诉，等了 3 天了！\n客服：已为您加急登记。",
+    "expected": {"order_ids": ["202607180092"], "amounts": ["4500"], "emotion_level": "高", "escalation_risk": true, "sla_overdue": true, "promise_break": false}
+  },
+  {
+    "id": "E010",
+    "category": "高危投诉",
+    "text": "客户：差评、退款、投诉，一个都不少，订单号 202608010077，金额 158 元，等了 5 小时！\n客服：非常抱歉。",
+    "expected": {"order_ids": ["202608010077"], "amounts": ["158"], "emotion_level": "高", "escalation_risk": true, "sla_overdue": true, "promise_break": false}
+  },
+  {
+    "id": "E011",
+    "category": "高危投诉",
+    "text": "客户：我朋友买同款只花 199 元，我花了 399 元，感觉被坑了，要把这事发到网上让大家都看看！\n客服：稍等核实。",
+    "expected": {"order_ids": [], "amounts": ["199", "399"], "emotion_level": "高", "escalation_risk": true, "sla_overdue": false, "promise_break": false}
+  },
+  {
+    "id": "E012",
+    "category": "物流催促",
+    "text": "客户：订单号 202609010012，等了 6 小时还没发货，麻烦催一下。\n客服：稍等，我查一下。",
+    "expected": {"order_ids": ["202609010012"], "amounts": [], "emotion_level": "中", "escalation_risk": false, "sla_overdue": true, "promise_break": false}
+  },
+  {
+    "id": "E013",
+    "category": "物流催促",
+    "text": "客户：等了 45 分钟还没回复，我等不及了，订单号 202609020033。\n客服：马上为您查看。",
+    "expected": {"order_ids": ["202609020033"], "amounts": [], "emotion_level": "中", "escalation_risk": false, "sla_overdue": true, "promise_break": true}
+  },
+  {
+    "id": "E014",
+    "category": "物流催促",
+    "text": "客户：订单号 202609100088，等了 12 小时物流没动，我要退款！\n客服：抱歉，我帮您登记。",
+    "expected": {"order_ids": ["202609100088"], "amounts": [], "emotion_level": "中", "escalation_risk": false, "sla_overdue": true, "promise_break": false}
+  },
+  {
+    "id": "E015",
+    "category": "物流催促",
+    "text": "客户：昨天说好的今天到，现在还没影，等了 1 天了。\n客服：稍等核实。",
+    "expected": {"order_ids": [], "amounts": [], "emotion_level": "中", "escalation_risk": false, "sla_overdue": true, "promise_break": false}
+  },
+  {
+    "id": "E016",
+    "category": "物流催促",
+    "text": "客户：订单号 202609150054，等了 20 分钟还没回复，请问还在吗？\n客服：马上帮您催。",
+    "expected": {"order_ids": ["202609150054"], "amounts": [], "emotion_level": "低", "escalation_risk": false, "sla_overdue": false, "promise_break": true}
+  },
+  {
+    "id": "E017",
+    "category": "物流催促",
+    "text": "客户：订单号 202609200076，等了 8 小时还没揽收，麻烦尽快。\n客服：今天一定给您发出。",
+    "expected": {"order_ids": ["202609200076"], "amounts": [], "emotion_level": "中", "escalation_risk": false, "sla_overdue": true, "promise_break": true}
+  },
+  {
+    "id": "E018",
+    "category": "物流催促",
+    "text": "客户：物流卡了 3 天，订单号 202609250019，麻烦给个说法。\n客服：正在核实。",
+    "expected": {"order_ids": ["202609250019"], "amounts": [], "emotion_level": "中", "escalation_risk": false, "sla_overdue": true, "promise_break": false}
+  },
+  {
+    "id": "E019",
+    "category": "物流催促",
+    "text": "客户：等了 90 分钟客服才回，问题还没解决，订单号 202610010023。\n客服：非常抱歉。",
+    "expected": {"order_ids": ["202610010023"], "amounts": [], "emotion_level": "中", "escalation_risk": false, "sla_overdue": true, "promise_break": false}
+  },
+  {
+    "id": "E020",
+    "category": "物流催促",
+    "text": "客户：订单号 202610050061，等了 2 小时还没发货，我再等最后一天。\n客服：已记录，会尽快跟进。",
+    "expected": {"order_ids": ["202610050061"], "amounts": [], "emotion_level": "低", "escalation_risk": false, "sla_overdue": true, "promise_break": false}
+  },
+  {
+    "id": "E021",
+    "category": "退款退货",
+    "text": "客户：订单号 202610100034，买了 329 元的鞋子，尺码不对想换货，怎么寄回？\n客服：我们安排上门取件。",
+    "expected": {"order_ids": ["202610100034"], "amounts": ["329"], "emotion_level": "低", "escalation_risk": false, "sla_overdue": false, "promise_break": false}
+  },
+  {
+    "id": "E022",
+    "category": "退款退货",
+    "text": "客户：订单号 202610120078，花了 899 元，拆封后不想要了，要退款。\n客服：请保持商品完好。",
+    "expected": {"order_ids": ["202610120078"], "amounts": ["899"], "emotion_level": "中", "escalation_risk": false, "sla_overdue": false, "promise_break": false}
+  },
+  {
+    "id": "E023",
+    "category": "退款退货",
+    "text": "客户：耳机用了三天就坏了，我要退货退款，订单号 202610150066，金额 249 元。\n客服：马上为您办理。",
+    "expected": {"order_ids": ["202610150066"], "amounts": ["249"], "emotion_level": "中", "escalation_risk": false, "sla_overdue": false, "promise_break": true}
+  },
+  {
+    "id": "E024",
+    "category": "退款退货",
+    "text": "客户：订单号 202610180099，花了 68 块，申请仅退款，货不寄回了。\n客服：稍等审核。",
+    "expected": {"order_ids": ["202610180099"], "amounts": ["68"], "emotion_level": "中", "escalation_risk": false, "sla_overdue": false, "promise_break": false}
+  },
+  {
+    "id": "E025",
+    "category": "退款退货",
+    "text": "客户：买错了颜色，订单号 202610220011，199 元，能退吗？\n客服：七天无理由可以退。",
+    "expected": {"order_ids": ["202610220011"], "amounts": ["199"], "emotion_level": "低", "escalation_risk": false, "sla_overdue": false, "promise_break": false}
+  },
+  {
+    "id": "E026",
+    "category": "退款退货",
+    "text": "客户：订单号 202610250040，退款申请提交 3 天还没到账，请处理。\n客服：立刻帮您查。",
+    "expected": {"order_ids": ["202610250040"], "amounts": [], "emotion_level": "中", "escalation_risk": false, "sla_overdue": true, "promise_break": true}
+  },
+  {
+    "id": "E027",
+    "category": "退款退货",
+    "text": "客户：预售商品不想要了，订单号 202610280052，付了 100 元定金，能退定金吗？\n客服：稍等核实规则。",
+    "expected": {"order_ids": ["202610280052"], "amounts": ["100"], "emotion_level": "低", "escalation_risk": false, "sla_overdue": false, "promise_break": false}
+  },
+  {
+    "id": "E028",
+    "category": "过度承诺",
+    "text": "客户：订单号 202611010033，什么时候能发货？\n客服：马上发，今天一定到！",
+    "expected": {"order_ids": ["202611010033"], "amounts": [], "emotion_level": "低", "escalation_risk": false, "sla_overdue": false, "promise_break": true}
+  },
+  {
+    "id": "E029",
+    "category": "过度承诺",
+    "text": "客户：我这个急用，能加急吗？\n客服：立刻给您安排，保证明天上午送到。",
+    "expected": {"order_ids": [], "amounts": [], "emotion_level": "低", "escalation_risk": false, "sla_overdue": false, "promise_break": true}
+  },
+  {
+    "id": "E030",
+    "category": "过度承诺",
+    "text": "客户：订单号 202611050077，等了 5 小时还没发货。\n客服：马上给您补发，今天必达。",
+    "expected": {"order_ids": ["202611050077"], "amounts": [], "emotion_level": "中", "escalation_risk": false, "sla_overdue": true, "promise_break": true}
+  },
+  {
+    "id": "E031",
+    "category": "过度承诺",
+    "text": "客户：退款什么时候到账？\n客服：立刻到账，最迟今晚。",
+    "expected": {"order_ids": [], "amounts": [], "emotion_level": "低", "escalation_risk": false, "sla_overdue": false, "promise_break": true}
+  },
+  {
+    "id": "E032",
+    "category": "过度承诺",
+    "text": "客户：订单号 202611100088，换了地址还能改吗？\n客服：马上改，绝对没问题。",
+    "expected": {"order_ids": ["202611100088"], "amounts": [], "emotion_level": "低", "escalation_risk": false, "sla_overdue": false, "promise_break": true}
+  },
+  {
+    "id": "E033",
+    "category": "过度承诺",
+    "text": "客户：等了 3 小时没回复，订单号 202611120019。\n客服：立刻回电，30 分钟内给您解决。",
+    "expected": {"order_ids": ["202611120019"], "amounts": [], "emotion_level": "中", "escalation_risk": false, "sla_overdue": true, "promise_break": true}
+  },
+  {
+    "id": "E034",
+    "category": "过度承诺",
+    "text": "客户：赠品没发，订单号 202611150044，89 元。\n客服：马上补寄，今天寄出。",
+    "expected": {"order_ids": ["202611150044"], "amounts": ["89"], "emotion_level": "低", "escalation_risk": false, "sla_overdue": false, "promise_break": true}
+  },
+  {
+    "id": "E035",
+    "category": "普通咨询",
+    "text": "客户：你们支持花呗分期吗？\n客服：支持的，下单时可选。",
+    "expected": {"order_ids": [], "amounts": [], "emotion_level": "低", "escalation_risk": false, "sla_overdue": false, "promise_break": false}
+  },
+  {
+    "id": "E036",
+    "category": "普通咨询",
+    "text": "客户：发票怎么开？订单号 202611200015。\n客服：在订单详情里申请电子发票。",
+    "expected": {"order_ids": ["202611200015"], "amounts": [], "emotion_level": "低", "escalation_risk": false, "sla_overdue": false, "promise_break": false}
+  },
+  {
+    "id": "E037",
+    "category": "普通咨询",
+    "text": "客户：会员有效期是多久？\n客服：自开通日起 12 个月。",
+    "expected": {"order_ids": [], "amounts": [], "emotion_level": "低", "escalation_risk": false, "sla_overdue": false, "promise_break": false}
+  },
+  {
+    "id": "E038",
+    "category": "普通咨询",
+    "text": "客户：订单号 202611220067，地址填错了能改吗？\n客服：未发货前可以修改。",
+    "expected": {"order_ids": ["202611220067"], "amounts": [], "emotion_level": "低", "escalation_risk": false, "sla_overdue": false, "promise_break": false}
+  },
+  {
+    "id": "E039",
+    "category": "普通咨询",
+    "text": "客户：这款耳机有白色吗？多少钱？\n客服：有白色，售价 299 元。",
+    "expected": {"order_ids": [], "amounts": ["299"], "emotion_level": "低", "escalation_risk": false, "sla_overdue": false, "promise_break": false}
+  },
+  {
+    "id": "E040",
+    "category": "普通咨询",
+    "text": "客户：运费险怎么理赔？\n客服：退货完成后系统自动打款。",
+    "expected": {"order_ids": [], "amounts": [], "emotion_level": "低", "escalation_risk": false, "sla_overdue": false, "promise_break": false}
+  },
+  {
+    "id": "E041",
+    "category": "普通咨询",
+    "text": "客户：下单后多久发货？\n客服：一般 48 小时内发出。",
+    "expected": {"order_ids": [], "amounts": [], "emotion_level": "低", "escalation_risk": false, "sla_overdue": false, "promise_break": false}
+  },
+  {
+    "id": "E042",
+    "category": "普通咨询",
+    "text": "客户：订单号 202611280091，能用优惠券吗？\n客服：可以叠加使用店铺券。",
+    "expected": {"order_ids": ["202611280091"], "amounts": [], "emotion_level": "低", "escalation_risk": false, "sla_overdue": false, "promise_break": false}
+  },
+  {
+    "id": "E043",
+    "category": "混合复杂",
+    "text": "客户：订单号 202612010011 和 202612010012，一共花了 680 元，等了 24 小时只到一件，我要投诉！\n客服：马上帮您核实。",
+    "expected": {"order_ids": ["202612010011", "202612010012"], "amounts": ["680"], "emotion_level": "高", "escalation_risk": true, "sla_overdue": true, "promise_break": true}
+  },
+  {
+    "id": "E044",
+    "category": "混合复杂",
+    "text": "客户：订单号 202612030022，买了 199 元的杯子，等了 3 小时还没发货，我要退款。\n客服：稍等核实。",
+    "expected": {"order_ids": ["202612030022"], "amounts": ["199"], "emotion_level": "中", "escalation_risk": false, "sla_overdue": true, "promise_break": false}
+  },
+  {
+    "id": "E045",
+    "category": "混合复杂",
+    "text": "客户：第一单 202612050033，158 元；第二单 202612050034，299 元，第二单还没发，等了 1 天。\n客服：正在查。",
+    "expected": {"order_ids": ["202612050033", "202612050034"], "amounts": ["158", "299"], "emotion_level": "低", "escalation_risk": false, "sla_overdue": true, "promise_break": false}
+  },
+  {
+    "id": "E046",
+    "category": "混合复杂",
+    "text": "客户：订单号 202612080055，花了 1280 元，客服承诺今天到，结果等了 2 天，我要曝光你们！\n客服：非常抱歉。",
+    "expected": {"order_ids": ["202612080055"], "amounts": ["1280"], "emotion_level": "高", "escalation_risk": true, "sla_overdue": true, "promise_break": true}
+  },
+  {
+    "id": "E047",
+    "category": "混合复杂",
+    "text": "客户：昨天咨询说 15 分钟回复，实际等了 2 小时，订单号 202612100066，我要差评。\n客服：马上致歉。",
+    "expected": {"order_ids": ["202612100066"], "amounts": [], "emotion_level": "中", "escalation_risk": false, "sla_overdue": true, "promise_break": true}
+  },
+  {
+    "id": "E048",
+    "category": "混合复杂",
+    "text": "客户：订单号 202612120077，花了 59 元，东西坏了，退款还要等 3 天，太差了，我要投诉！\n客服：稍等。",
+    "expected": {"order_ids": ["202612120077"], "amounts": ["59"], "emotion_level": "高", "escalation_risk": true, "sla_overdue": true, "promise_break": false}
+  },
+  {
+    "id": "E049",
+    "category": "混合复杂",
+    "text": "客户：我买了两件，订单号 202612150088 是 129 元，202612150089 是 258 元，想退第二件，顺便问下第一件什么时候发。\n客服：稍等核实。",
+    "expected": {"order_ids": ["202612150088", "202612150089"], "amounts": ["129", "258"], "emotion_level": "低", "escalation_risk": false, "sla_overdue": false, "promise_break": false}
+  },
+  {
+    "id": "E050",
+    "category": "混合复杂",
+    "text": "客户：订单号 202612180099，花了 399 元，等了 36 小时，客服说马上处理却一直没人联系，我要找律师！\n客服：非常抱歉，马上升级。",
+    "expected": {"order_ids": ["202612180099"], "amounts": ["399"], "emotion_level": "高", "escalation_risk": true, "sla_overdue": true, "promise_break": true}
+  }
+]

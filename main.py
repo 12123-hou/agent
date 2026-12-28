@@ -33,10 +33,10 @@ SYSTEM_PROMPT = (
     "你是客服业务分析 Agent。目标：阅读客服对话，调用工具完成信息抽取、风险识别、SLA 检测，"
     "最后输出一份结构化报告和待办清单。规则：\n"
     "1. 任何工单都先调用 extract_info。\n"
-    "2. 发现负面情绪/投诉/退款信号时调用 risk_detect。\n"
+    "2. 任何工单都必须调用 risk_detect，即使没有负面词也要评估情绪烈度与升级风险。\n"
     "3. 发现等待时长/催促/承诺时限时调用 sla_check。\n"
     "4. 当你认为信息已充分，不要再调用工具，直接用自然语言总结（系统会自动转成报告）。\n"
-    "每次只调用必要的工具，体现自主判断。"
+    "除上述必跑项外，其余工具按需调用，体现自主判断。"
 )
 
 
@@ -48,10 +48,9 @@ def plan_offline(text: str, done: set[str]) -> list[str]:
     plan: list[str] = []
     if "extract_info" not in done:
         plan.append("extract_info")  # 第一步总是先抽取
-    negative = any(w in text for w in ["投诉", "曝光", "退款", "生气", "差评", "律师", "举报"])
+    if "risk_detect" not in done:
+        plan.append("risk_detect")  # 每单都要评估情绪与升级风险，与在线 Prompt 一致
     timing = any(w in text for w in ["等了", "小时", "分钟", "天", "马上", "立刻", "加急"])
-    if negative and "risk_detect" not in done:
-        plan.append("risk_detect")
     if timing and "sla_check" not in done:
         plan.append("sla_check")
     return plan

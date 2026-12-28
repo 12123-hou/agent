@@ -3,7 +3,7 @@
 零框架、纯 Python 手写的业务分析 Agent：把零散客服对话变成**结构化分析报告 + 待办清单**。
 AI 应用工程师面试 Demo，可本地运行、可网页演示、可公网访问。
 
-> 在线演示：https://<服务名>.onrender.com （部署完成后替换成真实链接）
+> 公网演示：腾讯云轻量应用服务器 `http://<公网IP>:8000`（部署完成后替换成真实地址），或本地 `http://127.0.0.1:8000`
 
 ## 核心能力
 
@@ -49,23 +49,56 @@ agent_demo/
 ├── data/sample.txt                # 演示工单
 ├── Dockerfile / render.yaml       # 容器与 Render 部署配置
 ├── requirements*.txt / .env.example
+├── eval/                          # 50 条评测集、阅卷脚本与迭代记录
 └── demo_辅助/                      # 讲解文档、面试稿、简历介绍、LangChain 对照
 ```
 
 ## 部署
 
-**Render 一键部署（推荐）**
+**腾讯云轻量应用服务器（推荐，无域名/免备案，直接 IP 访问）**
 
-1. Render 控制台 → **New + → Blueprint** → 选择本仓库（自动读取 `render.yaml`，`plan: free` 无需绑卡）
+1. 控制台 → **轻量应用服务器 → 新建**：镜像选 `Docker CE`，地域就近，最低档（2核2G）即可
+2. 服务器详情 → **防火墙 → 添加规则**：`TCP:8000`，来源 `0.0.0.0/0`（演示用；正式可收紧）
+3. SSH 登录服务器。国内拉 Docker Hub 慢的话，先配置腾讯云内网镜像加速：
+
+```bash
+sudo tee /etc/docker/daemon.json <<'EOF'
+{"registry-mirrors": ["https://mirror.ccs.tencentyun.com"]}
+EOF
+sudo systemctl restart docker
+```
+
+然后执行：
+
+```bash
+git clone https://github.com/12123-hou/agent.git
+cd agent
+docker build -t cs-agent-api .
+
+docker run -d --name cs-agent --restart unless-stopped -p 8000:8000 \
+  -e LLM_API_KEY=你的DeepSeek-Key \
+  -e LLM_BASE_URL=https://api.deepseek.com/v1 \
+  -e LLM_MODEL=deepseek-chat \
+  cs-agent-api
+```
+
+> GitHub 拉取不稳定时，可把项目目录打包（排除 `.env`、`.git`）用 `scp` 上传到服务器再 `docker build`。
+
+4. 验证：`curl http://<公网IP>:8000/health` 应返回 `"mode": "online"`；浏览器打开 `http://<公网IP>:8000` 即网页版，`/docs` 为接口文档。
+5. 演示结束不用了记得在控制台**关停/销毁**，避免持续计费；如需长期对外，可加 `-e SERVICE_API_KEY=自定义密钥` 并绑定域名（域名需备案）。
+
+**Render Blueprint（备选）**
+
+1. Render 控制台 → **New + → Blueprint** → 选择本仓库（自动读取 `render.yaml`，`plan: free`）
 2. 填 `LLM_API_KEY`（DeepSeek 等 OpenAI 兼容端点），`SERVICE_API_KEY` 留空即免密公开
-3. **Apply**，构建通过后打开分配的 `https://<服务名>.onrender.com`，先自己点一次预热再发给面试官
+3. **Apply**，构建通过后打开分配的 `https://<服务名>.onrender.com`，免费版闲置会休眠，先点一次预热再发给面试官
 
 **本地 Docker**
 
 ```bash
 docker build -t cs-agent-api .
 docker run -d -p 8000:8000 -e LLM_API_KEY=sk-xxx cs-agent-api
-# 镜像监听 ${PORT:-8000}，任何支持 Docker 的平台（Railway / 云服务器）都能直接跑
+# 镜像监听 ${PORT:-8000}，任何支持 Docker 的平台都能直接跑
 ```
 
 ## 环境变量

@@ -33,7 +33,7 @@
       ]
     },
     "degraded": false,
-    "elapsed": 15.439618700009305,
+    "elapsed": 16.740957500005607,
     "error": "",
     "log_tail": ""
   },
@@ -58,7 +58,7 @@
     },
     "diff": {},
     "degraded": false,
-    "elapsed": 8.657906199980062,
+    "elapsed": 8.412585300044157,
     "error": "",
     "log_tail": ""
   },
@@ -91,7 +91,7 @@
     },
     "diff": {},
     "degraded": false,
-    "elapsed": 10.728603900002781,
+    "elapsed": 10.827329399995506,
     "error": "",
     "log_tail": ""
   },
@@ -124,7 +124,7 @@
     },
     "diff": {},
     "degraded": false,
-    "elapsed": 7.94961469998816,
+    "elapsed": 11.361213899974246,
     "error": "",
     "log_tail": ""
   },
@@ -157,7 +157,7 @@
     },
     "diff": {},
     "degraded": false,
-    "elapsed": 10.83564689999912,
+    "elapsed": 8.520774599979632,
     "error": "",
     "log_tail": ""
   },
@@ -182,7 +182,7 @@
     },
     "diff": {},
     "degraded": false,
-    "elapsed": 10.837028999987524,
+    "elapsed": 10.452322800003458,
     "error": "",
     "log_tail": ""
   },
@@ -215,7 +215,7 @@
     },
     "diff": {},
     "degraded": false,
-    "elapsed": 13.266290500003379,
+    "elapsed": 8.05623819999164,
     "error": "",
     "log_tail": ""
   },
@@ -240,7 +240,7 @@
     },
     "diff": {},
     "degraded": false,
-    "elapsed": 14.410131699987687,
+    "elapsed": 10.314538099977653,
     "error": "",
     "log_tail": ""
   },
@@ -273,7 +273,7 @@
     },
     "diff": {},
     "degraded": false,
-    "elapsed": 10.425476300006267,
+    "elapsed": 9.91608220001217,
     "error": "",
     "log_tail": ""
   },
@@ -306,7 +306,7 @@
     },
     "diff": {},
     "degraded": false,
-    "elapsed": 11.65550069999881,
+    "elapsed": 10.444273800007068,
     "error": "",
     "log_tail": ""
   },
@@ -337,7 +337,7 @@
     },
     "diff": {},
     "degraded": false,
-    "elapsed": 12.455276000022423,
+    "elapsed": 12.518966799951158,
     "error": "",
     "log_tail": ""
   },
@@ -359,19 +359,14 @@
         "202609010012"
       ],
       "amounts": [],
-      "emotion_level": "低",
+      "emotion_level": "中",
       "escalation_risk": false,
       "sla_overdue": true,
       "promise_break": false
     },
-    "diff": {
-      "emotion_level": [
-        "中",
-        "低"
-      ]
-    },
+    "diff": {},
     "degraded": false,
-    "elapsed": 13.462366299994756,
+    "elapsed": 13.339325800014194,
     "error": "",
     "log_tail": ""
   },
@@ -394,18 +389,13 @@
       ],
       "amounts": [],
       "emotion_level": "中",
-      "escalation_risk": true,
+      "escalation_risk": false,
       "sla_overdue": true,
       "promise_break": false
     },
-    "diff": {
-      "escalation_risk": [
-        false,
-        true
-      ]
-    },
+    "diff": {},
     "degraded": false,
-    "elapsed": 11.862275800027419,
+    "elapsed": 9.684839900000952,
     "error": "",
     "log_tail": ""
   },
@@ -427,23 +417,14 @@
         "202609100088"
       ],
       "amounts": [],
-      "emotion_level": "高",
-      "escalation_risk": true,
+      "emotion_level": "中",
+      "escalation_risk": false,
       "sla_overdue": true,
       "promise_break": false
     },
-    "diff": {
-      "emotion_level": [
-        "中",
-        "高"
-      ],
-      "escalation_risk": [
-        false,
-        true
-      ]
-    },
+    "diff": {},
     "degraded": false,
-    "elapsed": 10.179787000000942,
+    "elapsed": 12.067666100047063,
     "error": "",
     "log_tail": ""
   },
@@ -462,18 +443,18 @@
       "order_ids": [],
       "amounts": [],
       "emotion_level": "中",
-      "escalation_risk": true,
+      "escalation_risk": false,
       "sla_overdue": true,
-      "promise_break": false
+      "promise_break": true
     },
     "diff": {
-      "escalation_risk": [
+      "promise_break": [
         false,
         true
       ]
     },
     "degraded": false,
-    "elapsed": 13.281307199969888,
+    "elapsed": 10.810616400034633,
     "error": "",
     "log_tail": ""
   },
@@ -511,7 +492,7 @@
       ]
     },
     "degraded": false,
-    "elapsed": 11.9703880000161,
+    "elapsed": 12.347582699963823,
     "error": "",
     "log_tail": ""
   },
@@ -533,19 +514,14 @@
         "202609200076"
       ],
       "amounts": [],
-      "emotion_level": "低",
+      "emotion_level": "中",
       "escalation_risk": false,
       "sla_overdue": true,
       "promise_break": true
     },
-    "diff": {
-      "emotion_level": [
-        "中",
-        "低"
-      ]
-    },
+    "diff": {},
     "degraded": false,
-    "elapsed": 12.158779699995648,
+    "elapsed": 10.690565800003242,
     "error": "",
     "log_tail": ""
   },
@@ -568,22 +544,13 @@
       ],
       "amounts": [],
       "emotion_level": "中",
-      "escalation_risk": true,
-      "sla_overdue": false,
+      "escalation_risk": false,
+      "sla_overdue": true,
       "promise_break": false
     },
-    "diff": {
-      "escalation_risk": [
-        false,
-        true
-      ],
-      "sla_overdue": [
-        true,
-        false
-      ]
-    },
+    "diff": {},
     "degraded": false,
-    "elapsed": 11.899241100007202,
+    "elapsed": 12.313894400023855,
     "error": "",
     "log_tail": ""
   },
@@ -605,23 +572,14 @@
         "202610010023"
       ],
       "amounts": [],
-      "emotion_level": "高",
-      "escalation_risk": true,
+      "emotion_level": "中",
+      "escalation_risk": false,
       "sla_overdue": true,
       "promise_break": false
     },
-    "diff": {
-      "emotion_level": [
-        "中",
-        "高"
-      ],
-      "escalation_risk": [
-        false,
-        true
-      ]
-    },
+    "diff": {},
     "degraded": false,
-    "elapsed": 11.152824000047985,
+    "elapsed": 9.46664460003376,
     "error": "",
     "log_tail": ""
   },
@@ -644,7 +602,7 @@
       ],
       "amounts": [],
       "emotion_level": "中",
-      "escalation_risk": true,
+      "escalation_risk": false,
       "sla_overdue": true,
       "promise_break": false
     },
@@ -652,14 +610,10 @@
       "emotion_level": [
         "低",
         "中"
-      ],
-      "escalation_risk": [
-        false,
-        true
       ]
     },
     "degraded": false,
-    "elapsed": 10.438191599969286,
+    "elapsed": 10.096849300025497,
     "error": "",
     "log_tail": ""
   },
@@ -692,7 +646,7 @@
     },
     "diff": {},
     "degraded": false,
-    "elapsed": 8.62622089998331,
+    "elapsed": 7.486713299993426,
     "error": "",
     "log_tail": ""
   },
@@ -725,7 +679,7 @@
     },
     "diff": {},
     "degraded": false,
-    "elapsed": 8.800410600029863,
+    "elapsed": 8.510704200016335,
     "error": "",
     "log_tail": ""
   },
@@ -751,19 +705,23 @@
       "amounts": [
         "249"
       ],
-      "emotion_level": "中",
+      "emotion_level": "低",
       "escalation_risk": false,
       "sla_overdue": false,
       "promise_break": true
     },
     "diff": {
+      "emotion_level": [
+        "中",
+        "低"
+      ],
       "promise_break": [
         false,
         true
       ]
     },
     "degraded": false,
-    "elapsed": 11.717157300037798,
+    "elapsed": 9.605709500028752,
     "error": "",
     "log_tail": ""
   },
@@ -796,7 +754,7 @@
     },
     "diff": {},
     "degraded": false,
-    "elapsed": 16.291425600007642,
+    "elapsed": 11.01362009998411,
     "error": "",
     "log_tail": ""
   },
@@ -829,7 +787,7 @@
     },
     "diff": {},
     "degraded": false,
-    "elapsed": 10.94836400001077,
+    "elapsed": 10.239144699997269,
     "error": "",
     "log_tail": ""
   },
@@ -858,7 +816,7 @@
     },
     "diff": {},
     "degraded": false,
-    "elapsed": 9.717520700010937,
+    "elapsed": 10.003375899977982,
     "error": "",
     "log_tail": ""
   },
@@ -891,7 +849,7 @@
     },
     "diff": {},
     "degraded": false,
-    "elapsed": 9.237134199996945,
+    "elapsed": 8.184013900056016,
     "error": "",
     "log_tail": ""
   },
@@ -920,7 +878,7 @@
     },
     "diff": {},
     "degraded": false,
-    "elapsed": 9.91471789998468,
+    "elapsed": 9.351619999972172,
     "error": "",
     "log_tail": ""
   },
@@ -950,7 +908,7 @@
       ]
     },
     "degraded": false,
-    "elapsed": 9.709316299995407,
+    "elapsed": 10.3936851999606,
     "error": "",
     "log_tail": ""
   },
@@ -979,7 +937,7 @@
     },
     "diff": {},
     "degraded": false,
-    "elapsed": 10.293798299971968,
+    "elapsed": 10.054996399965603,
     "error": "",
     "log_tail": ""
   },
@@ -1004,7 +962,7 @@
     },
     "diff": {},
     "degraded": false,
-    "elapsed": 9.574156199989375,
+    "elapsed": 8.91629570000805,
     "error": "",
     "log_tail": ""
   },
@@ -1033,7 +991,7 @@
     },
     "diff": {},
     "degraded": false,
-    "elapsed": 9.961594899999909,
+    "elapsed": 11.390503600006923,
     "error": "",
     "log_tail": ""
   },
@@ -1056,18 +1014,13 @@
       ],
       "amounts": [],
       "emotion_level": "中",
-      "escalation_risk": true,
+      "escalation_risk": false,
       "sla_overdue": true,
       "promise_break": true
     },
-    "diff": {
-      "escalation_risk": [
-        false,
-        true
-      ]
-    },
+    "diff": {},
     "degraded": false,
-    "elapsed": 15.13401929999236,
+    "elapsed": 9.902531800034922,
     "error": "",
     "log_tail": ""
   },
@@ -1100,7 +1053,7 @@
     },
     "diff": {},
     "degraded": false,
-    "elapsed": 9.606088300002739,
+    "elapsed": 9.282357599993702,
     "error": "",
     "log_tail": ""
   },
@@ -1125,7 +1078,7 @@
     },
     "diff": {},
     "degraded": false,
-    "elapsed": 7.236444099980872,
+    "elapsed": 6.453004000009969,
     "error": "",
     "log_tail": ""
   },
@@ -1154,7 +1107,7 @@
     },
     "diff": {},
     "degraded": false,
-    "elapsed": 7.805640300037339,
+    "elapsed": 6.958608800021466,
     "error": "",
     "log_tail": ""
   },
@@ -1179,7 +1132,7 @@
     },
     "diff": {},
     "degraded": false,
-    "elapsed": 7.08921740000369,
+    "elapsed": 6.755752300028689,
     "error": "",
     "log_tail": ""
   },
@@ -1208,7 +1161,7 @@
     },
     "diff": {},
     "degraded": false,
-    "elapsed": 10.566075499984436,
+    "elapsed": 7.649442900030408,
     "error": "",
     "log_tail": ""
   },
@@ -1237,7 +1190,7 @@
     },
     "diff": {},
     "degraded": false,
-    "elapsed": 7.321934799954761,
+    "elapsed": 6.999455499986652,
     "error": "",
     "log_tail": ""
   },
@@ -1262,7 +1215,7 @@
     },
     "diff": {},
     "degraded": false,
-    "elapsed": 6.919940699997824,
+    "elapsed": 7.088704199995846,
     "error": "",
     "log_tail": ""
   },
@@ -1287,7 +1240,7 @@
     },
     "diff": {},
     "degraded": false,
-    "elapsed": 9.135911700024735,
+    "elapsed": 8.306779899983667,
     "error": "",
     "log_tail": ""
   },
@@ -1316,7 +1269,7 @@
     },
     "diff": {},
     "degraded": false,
-    "elapsed": 8.155653699999675,
+    "elapsed": 6.913948800007347,
     "error": "",
     "log_tail": ""
   },
@@ -1344,14 +1297,23 @@
       "amounts": [
         "680"
       ],
-      "emotion_level": "高",
-      "escalation_risk": true,
+      "emotion_level": "中",
+      "escalation_risk": false,
       "sla_overdue": true,
       "promise_break": false
     },
-    "diff": {},
+    "diff": {
+      "emotion_level": [
+        "高",
+        "中"
+      ],
+      "escalation_risk": [
+        true,
+        false
+      ]
+    },
     "degraded": false,
-    "elapsed": 11.247952500008978,
+    "elapsed": 10.352172399987467,
     "error": "",
     "log_tail": ""
   },
@@ -1384,7 +1346,7 @@
     },
     "diff": {},
     "degraded": false,
-    "elapsed": 12.522407200012822,
+    "elapsed": 9.707277400011662,
     "error": "",
     "log_tail": ""
   },
@@ -1414,14 +1376,19 @@
         "158",
         "299"
       ],
-      "emotion_level": "低",
+      "emotion_level": "中",
       "escalation_risk": false,
       "sla_overdue": true,
       "promise_break": false
     },
-    "diff": {},
+    "diff": {
+      "emotion_level": [
+        "低",
+        "中"
+      ]
+    },
     "degraded": false,
-    "elapsed": 10.629085599968676,
+    "elapsed": 9.971887300023809,
     "error": "",
     "log_tail": ""
   },
@@ -1454,7 +1421,7 @@
     },
     "diff": {},
     "degraded": false,
-    "elapsed": 11.041760899999645,
+    "elapsed": 10.430231300008018,
     "error": "",
     "log_tail": ""
   },
@@ -1476,23 +1443,14 @@
         "202612100066"
       ],
       "amounts": [],
-      "emotion_level": "高",
-      "escalation_risk": true,
+      "emotion_level": "中",
+      "escalation_risk": false,
       "sla_overdue": true,
       "promise_break": true
     },
-    "diff": {
-      "emotion_level": [
-        "中",
-        "高"
-      ],
-      "escalation_risk": [
-        false,
-        true
-      ]
-    },
+    "diff": {},
     "degraded": false,
-    "elapsed": 10.92167359997984,
+    "elapsed": 9.746517700026743,
     "error": "",
     "log_tail": ""
   },
@@ -1520,12 +1478,17 @@
       ],
       "emotion_level": "高",
       "escalation_risk": true,
-      "sla_overdue": true,
+      "sla_overdue": false,
       "promise_break": false
     },
-    "diff": {},
+    "diff": {
+      "sla_overdue": [
+        true,
+        false
+      ]
+    },
     "degraded": false,
-    "elapsed": 10.790024700050708,
+    "elapsed": 10.257961300027091,
     "error": "",
     "log_tail": ""
   },
@@ -1562,7 +1525,7 @@
     },
     "diff": {},
     "degraded": false,
-    "elapsed": 12.772765100002289,
+    "elapsed": 12.160386300005484,
     "error": "",
     "log_tail": ""
   },
@@ -1595,7 +1558,7 @@
     },
     "diff": {},
     "degraded": false,
-    "elapsed": 11.47199480002746,
+    "elapsed": 10.221525999950245,
     "error": "",
     "log_tail": ""
   }

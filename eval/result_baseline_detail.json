@@ -1,0 +1,1602 @@
+[
+  {
+    "id": "E001",
+    "category": "高危投诉",
+    "expected": {
+      "order_ids": [
+        "202606120087"
+      ],
+      "amounts": [
+        "899"
+      ],
+      "emotion_level": "高",
+      "escalation_risk": true,
+      "sla_overdue": true,
+      "promise_break": false
+    },
+    "got": {
+      "order_ids": [
+        "202606120087"
+      ],
+      "amounts": [
+        "899"
+      ],
+      "emotion_level": "高",
+      "escalation_risk": true,
+      "sla_overdue": true,
+      "promise_break": true
+    },
+    "diff": {
+      "promise_break": [
+        false,
+        true
+      ]
+    },
+    "degraded": false,
+    "elapsed": 15.439618700009305,
+    "error": "",
+    "log_tail": ""
+  },
+  {
+    "id": "E002",
+    "category": "普通咨询",
+    "expected": {
+      "order_ids": [],
+      "amounts": [],
+      "emotion_level": "低",
+      "escalation_risk": false,
+      "sla_overdue": false,
+      "promise_break": false
+    },
+    "got": {
+      "order_ids": [],
+      "amounts": [],
+      "emotion_level": "低",
+      "escalation_risk": false,
+      "sla_overdue": false,
+      "promise_break": false
+    },
+    "diff": {},
+    "degraded": false,
+    "elapsed": 8.657906199980062,
+    "error": "",
+    "log_tail": ""
+  },
+  {
+    "id": "E003",
+    "category": "物流催促",
+    "expected": {
+      "order_ids": [
+        "202611080031"
+      ],
+      "amounts": [
+        "299"
+      ],
+      "emotion_level": "中",
+      "escalation_risk": false,
+      "sla_overdue": true,
+      "promise_break": false
+    },
+    "got": {
+      "order_ids": [
+        "202611080031"
+      ],
+      "amounts": [
+        "299"
+      ],
+      "emotion_level": "中",
+      "escalation_risk": false,
+      "sla_overdue": true,
+      "promise_break": false
+    },
+    "diff": {},
+    "degraded": false,
+    "elapsed": 10.728603900002781,
+    "error": "",
+    "log_tail": ""
+  },
+  {
+    "id": "E004",
+    "category": "退款退货",
+    "expected": {
+      "order_ids": [
+        "202611080032"
+      ],
+      "amounts": [
+        "500"
+      ],
+      "emotion_level": "低",
+      "escalation_risk": false,
+      "sla_overdue": false,
+      "promise_break": false
+    },
+    "got": {
+      "order_ids": [
+        "202611080032"
+      ],
+      "amounts": [
+        "500"
+      ],
+      "emotion_level": "低",
+      "escalation_risk": false,
+      "sla_overdue": false,
+      "promise_break": false
+    },
+    "diff": {},
+    "degraded": false,
+    "elapsed": 7.94961469998816,
+    "error": "",
+    "log_tail": ""
+  },
+  {
+    "id": "E005",
+    "category": "高危投诉",
+    "expected": {
+      "order_ids": [
+        "202606150011"
+      ],
+      "amounts": [
+        "1299"
+      ],
+      "emotion_level": "高",
+      "escalation_risk": true,
+      "sla_overdue": false,
+      "promise_break": false
+    },
+    "got": {
+      "order_ids": [
+        "202606150011"
+      ],
+      "amounts": [
+        "1299"
+      ],
+      "emotion_level": "高",
+      "escalation_risk": true,
+      "sla_overdue": false,
+      "promise_break": false
+    },
+    "diff": {},
+    "degraded": false,
+    "elapsed": 10.83564689999912,
+    "error": "",
+    "log_tail": ""
+  },
+  {
+    "id": "E006",
+    "category": "高危投诉",
+    "expected": {
+      "order_ids": [],
+      "amounts": [],
+      "emotion_level": "高",
+      "escalation_risk": true,
+      "sla_overdue": true,
+      "promise_break": false
+    },
+    "got": {
+      "order_ids": [],
+      "amounts": [],
+      "emotion_level": "高",
+      "escalation_risk": true,
+      "sla_overdue": true,
+      "promise_break": false
+    },
+    "diff": {},
+    "degraded": false,
+    "elapsed": 10.837028999987524,
+    "error": "",
+    "log_tail": ""
+  },
+  {
+    "id": "E007",
+    "category": "高危投诉",
+    "expected": {
+      "order_ids": [
+        "202607030045"
+      ],
+      "amounts": [
+        "268"
+      ],
+      "emotion_level": "高",
+      "escalation_risk": true,
+      "sla_overdue": false,
+      "promise_break": false
+    },
+    "got": {
+      "order_ids": [
+        "202607030045"
+      ],
+      "amounts": [
+        "268"
+      ],
+      "emotion_level": "高",
+      "escalation_risk": true,
+      "sla_overdue": false,
+      "promise_break": false
+    },
+    "diff": {},
+    "degraded": false,
+    "elapsed": 13.266290500003379,
+    "error": "",
+    "log_tail": ""
+  },
+  {
+    "id": "E008",
+    "category": "高危投诉",
+    "expected": {
+      "order_ids": [],
+      "amounts": [],
+      "emotion_level": "高",
+      "escalation_risk": true,
+      "sla_overdue": true,
+      "promise_break": false
+    },
+    "got": {
+      "order_ids": [],
+      "amounts": [],
+      "emotion_level": "高",
+      "escalation_risk": true,
+      "sla_overdue": true,
+      "promise_break": false
+    },
+    "diff": {},
+    "degraded": false,
+    "elapsed": 14.410131699987687,
+    "error": "",
+    "log_tail": ""
+  },
+  {
+    "id": "E009",
+    "category": "高危投诉",
+    "expected": {
+      "order_ids": [
+        "202607180092"
+      ],
+      "amounts": [
+        "4500"
+      ],
+      "emotion_level": "高",
+      "escalation_risk": true,
+      "sla_overdue": true,
+      "promise_break": false
+    },
+    "got": {
+      "order_ids": [
+        "202607180092"
+      ],
+      "amounts": [
+        "4500"
+      ],
+      "emotion_level": "高",
+      "escalation_risk": true,
+      "sla_overdue": true,
+      "promise_break": false
+    },
+    "diff": {},
+    "degraded": false,
+    "elapsed": 10.425476300006267,
+    "error": "",
+    "log_tail": ""
+  },
+  {
+    "id": "E010",
+    "category": "高危投诉",
+    "expected": {
+      "order_ids": [
+        "202608010077"
+      ],
+      "amounts": [
+        "158"
+      ],
+      "emotion_level": "高",
+      "escalation_risk": true,
+      "sla_overdue": true,
+      "promise_break": false
+    },
+    "got": {
+      "order_ids": [
+        "202608010077"
+      ],
+      "amounts": [
+        "158"
+      ],
+      "emotion_level": "高",
+      "escalation_risk": true,
+      "sla_overdue": true,
+      "promise_break": false
+    },
+    "diff": {},
+    "degraded": false,
+    "elapsed": 11.65550069999881,
+    "error": "",
+    "log_tail": ""
+  },
+  {
+    "id": "E011",
+    "category": "高危投诉",
+    "expected": {
+      "order_ids": [],
+      "amounts": [
+        "199",
+        "399"
+      ],
+      "emotion_level": "高",
+      "escalation_risk": true,
+      "sla_overdue": false,
+      "promise_break": false
+    },
+    "got": {
+      "order_ids": [],
+      "amounts": [
+        "199",
+        "399"
+      ],
+      "emotion_level": "高",
+      "escalation_risk": true,
+      "sla_overdue": false,
+      "promise_break": false
+    },
+    "diff": {},
+    "degraded": false,
+    "elapsed": 12.455276000022423,
+    "error": "",
+    "log_tail": ""
+  },
+  {
+    "id": "E012",
+    "category": "物流催促",
+    "expected": {
+      "order_ids": [
+        "202609010012"
+      ],
+      "amounts": [],
+      "emotion_level": "中",
+      "escalation_risk": false,
+      "sla_overdue": true,
+      "promise_break": false
+    },
+    "got": {
+      "order_ids": [
+        "202609010012"
+      ],
+      "amounts": [],
+      "emotion_level": "低",
+      "escalation_risk": false,
+      "sla_overdue": true,
+      "promise_break": false
+    },
+    "diff": {
+      "emotion_level": [
+        "中",
+        "低"
+      ]
+    },
+    "degraded": false,
+    "elapsed": 13.462366299994756,
+    "error": "",
+    "log_tail": ""
+  },
+  {
+    "id": "E013",
+    "category": "物流催促",
+    "expected": {
+      "order_ids": [
+        "202609020033"
+      ],
+      "amounts": [],
+      "emotion_level": "中",
+      "escalation_risk": false,
+      "sla_overdue": true,
+      "promise_break": false
+    },
+    "got": {
+      "order_ids": [
+        "202609020033"
+      ],
+      "amounts": [],
+      "emotion_level": "中",
+      "escalation_risk": true,
+      "sla_overdue": true,
+      "promise_break": false
+    },
+    "diff": {
+      "escalation_risk": [
+        false,
+        true
+      ]
+    },
+    "degraded": false,
+    "elapsed": 11.862275800027419,
+    "error": "",
+    "log_tail": ""
+  },
+  {
+    "id": "E014",
+    "category": "物流催促",
+    "expected": {
+      "order_ids": [
+        "202609100088"
+      ],
+      "amounts": [],
+      "emotion_level": "中",
+      "escalation_risk": false,
+      "sla_overdue": true,
+      "promise_break": false
+    },
+    "got": {
+      "order_ids": [
+        "202609100088"
+      ],
+      "amounts": [],
+      "emotion_level": "高",
+      "escalation_risk": true,
+      "sla_overdue": true,
+      "promise_break": false
+    },
+    "diff": {
+      "emotion_level": [
+        "中",
+        "高"
+      ],
+      "escalation_risk": [
+        false,
+        true
+      ]
+    },
+    "degraded": false,
+    "elapsed": 10.179787000000942,
+    "error": "",
+    "log_tail": ""
+  },
+  {
+    "id": "E015",
+    "category": "物流催促",
+    "expected": {
+      "order_ids": [],
+      "amounts": [],
+      "emotion_level": "中",
+      "escalation_risk": false,
+      "sla_overdue": true,
+      "promise_break": false
+    },
+    "got": {
+      "order_ids": [],
+      "amounts": [],
+      "emotion_level": "中",
+      "escalation_risk": true,
+      "sla_overdue": true,
+      "promise_break": false
+    },
+    "diff": {
+      "escalation_risk": [
+        false,
+        true
+      ]
+    },
+    "degraded": false,
+    "elapsed": 13.281307199969888,
+    "error": "",
+    "log_tail": ""
+  },
+  {
+    "id": "E016",
+    "category": "物流催促",
+    "expected": {
+      "order_ids": [
+        "202609150054"
+      ],
+      "amounts": [],
+      "emotion_level": "低",
+      "escalation_risk": false,
+      "sla_overdue": false,
+      "promise_break": false
+    },
+    "got": {
+      "order_ids": [
+        "202609150054"
+      ],
+      "amounts": [],
+      "emotion_level": "中",
+      "escalation_risk": false,
+      "sla_overdue": true,
+      "promise_break": false
+    },
+    "diff": {
+      "emotion_level": [
+        "低",
+        "中"
+      ],
+      "sla_overdue": [
+        false,
+        true
+      ]
+    },
+    "degraded": false,
+    "elapsed": 11.9703880000161,
+    "error": "",
+    "log_tail": ""
+  },
+  {
+    "id": "E017",
+    "category": "物流催促",
+    "expected": {
+      "order_ids": [
+        "202609200076"
+      ],
+      "amounts": [],
+      "emotion_level": "中",
+      "escalation_risk": false,
+      "sla_overdue": true,
+      "promise_break": true
+    },
+    "got": {
+      "order_ids": [
+        "202609200076"
+      ],
+      "amounts": [],
+      "emotion_level": "低",
+      "escalation_risk": false,
+      "sla_overdue": true,
+      "promise_break": true
+    },
+    "diff": {
+      "emotion_level": [
+        "中",
+        "低"
+      ]
+    },
+    "degraded": false,
+    "elapsed": 12.158779699995648,
+    "error": "",
+    "log_tail": ""
+  },
+  {
+    "id": "E018",
+    "category": "物流催促",
+    "expected": {
+      "order_ids": [
+        "202609250019"
+      ],
+      "amounts": [],
+      "emotion_level": "中",
+      "escalation_risk": false,
+      "sla_overdue": true,
+      "promise_break": false
+    },
+    "got": {
+      "order_ids": [
+        "202609250019"
+      ],
+      "amounts": [],
+      "emotion_level": "中",
+      "escalation_risk": true,
+      "sla_overdue": false,
+      "promise_break": false
+    },
+    "diff": {
+      "escalation_risk": [
+        false,
+        true
+      ],
+      "sla_overdue": [
+        true,
+        false
+      ]
+    },
+    "degraded": false,
+    "elapsed": 11.899241100007202,
+    "error": "",
+    "log_tail": ""
+  },
+  {
+    "id": "E019",
+    "category": "物流催促",
+    "expected": {
+      "order_ids": [
+        "202610010023"
+      ],
+      "amounts": [],
+      "emotion_level": "中",
+      "escalation_risk": false,
+      "sla_overdue": true,
+      "promise_break": false
+    },
+    "got": {
+      "order_ids": [
+        "202610010023"
+      ],
+      "amounts": [],
+      "emotion_level": "高",
+      "escalation_risk": true,
+      "sla_overdue": true,
+      "promise_break": false
+    },
+    "diff": {
+      "emotion_level": [
+        "中",
+        "高"
+      ],
+      "escalation_risk": [
+        false,
+        true
+      ]
+    },
+    "degraded": false,
+    "elapsed": 11.152824000047985,
+    "error": "",
+    "log_tail": ""
+  },
+  {
+    "id": "E020",
+    "category": "物流催促",
+    "expected": {
+      "order_ids": [
+        "202610050061"
+      ],
+      "amounts": [],
+      "emotion_level": "低",
+      "escalation_risk": false,
+      "sla_overdue": true,
+      "promise_break": false
+    },
+    "got": {
+      "order_ids": [
+        "202610050061"
+      ],
+      "amounts": [],
+      "emotion_level": "中",
+      "escalation_risk": true,
+      "sla_overdue": true,
+      "promise_break": false
+    },
+    "diff": {
+      "emotion_level": [
+        "低",
+        "中"
+      ],
+      "escalation_risk": [
+        false,
+        true
+      ]
+    },
+    "degraded": false,
+    "elapsed": 10.438191599969286,
+    "error": "",
+    "log_tail": ""
+  },
+  {
+    "id": "E021",
+    "category": "退款退货",
+    "expected": {
+      "order_ids": [
+        "202610100034"
+      ],
+      "amounts": [
+        "329"
+      ],
+      "emotion_level": "低",
+      "escalation_risk": false,
+      "sla_overdue": false,
+      "promise_break": false
+    },
+    "got": {
+      "order_ids": [
+        "202610100034"
+      ],
+      "amounts": [
+        "329"
+      ],
+      "emotion_level": "低",
+      "escalation_risk": false,
+      "sla_overdue": false,
+      "promise_break": false
+    },
+    "diff": {},
+    "degraded": false,
+    "elapsed": 8.62622089998331,
+    "error": "",
+    "log_tail": ""
+  },
+  {
+    "id": "E022",
+    "category": "退款退货",
+    "expected": {
+      "order_ids": [
+        "202610120078"
+      ],
+      "amounts": [
+        "899"
+      ],
+      "emotion_level": "低",
+      "escalation_risk": false,
+      "sla_overdue": false,
+      "promise_break": false
+    },
+    "got": {
+      "order_ids": [
+        "202610120078"
+      ],
+      "amounts": [
+        "899"
+      ],
+      "emotion_level": "低",
+      "escalation_risk": false,
+      "sla_overdue": false,
+      "promise_break": false
+    },
+    "diff": {},
+    "degraded": false,
+    "elapsed": 8.800410600029863,
+    "error": "",
+    "log_tail": ""
+  },
+  {
+    "id": "E023",
+    "category": "退款退货",
+    "expected": {
+      "order_ids": [
+        "202610150066"
+      ],
+      "amounts": [
+        "249"
+      ],
+      "emotion_level": "中",
+      "escalation_risk": false,
+      "sla_overdue": false,
+      "promise_break": false
+    },
+    "got": {
+      "order_ids": [
+        "202610150066"
+      ],
+      "amounts": [
+        "249"
+      ],
+      "emotion_level": "中",
+      "escalation_risk": false,
+      "sla_overdue": false,
+      "promise_break": true
+    },
+    "diff": {
+      "promise_break": [
+        false,
+        true
+      ]
+    },
+    "degraded": false,
+    "elapsed": 11.717157300037798,
+    "error": "",
+    "log_tail": ""
+  },
+  {
+    "id": "E024",
+    "category": "退款退货",
+    "expected": {
+      "order_ids": [
+        "202610180099"
+      ],
+      "amounts": [
+        "68"
+      ],
+      "emotion_level": "低",
+      "escalation_risk": false,
+      "sla_overdue": false,
+      "promise_break": false
+    },
+    "got": {
+      "order_ids": [
+        "202610180099"
+      ],
+      "amounts": [
+        "68"
+      ],
+      "emotion_level": "低",
+      "escalation_risk": false,
+      "sla_overdue": false,
+      "promise_break": false
+    },
+    "diff": {},
+    "degraded": false,
+    "elapsed": 16.291425600007642,
+    "error": "",
+    "log_tail": ""
+  },
+  {
+    "id": "E025",
+    "category": "退款退货",
+    "expected": {
+      "order_ids": [
+        "202610220011"
+      ],
+      "amounts": [
+        "199"
+      ],
+      "emotion_level": "低",
+      "escalation_risk": false,
+      "sla_overdue": false,
+      "promise_break": false
+    },
+    "got": {
+      "order_ids": [
+        "202610220011"
+      ],
+      "amounts": [
+        "199"
+      ],
+      "emotion_level": "低",
+      "escalation_risk": false,
+      "sla_overdue": false,
+      "promise_break": false
+    },
+    "diff": {},
+    "degraded": false,
+    "elapsed": 10.94836400001077,
+    "error": "",
+    "log_tail": ""
+  },
+  {
+    "id": "E026",
+    "category": "退款退货",
+    "expected": {
+      "order_ids": [
+        "202610250040"
+      ],
+      "amounts": [],
+      "emotion_level": "中",
+      "escalation_risk": false,
+      "sla_overdue": true,
+      "promise_break": false
+    },
+    "got": {
+      "order_ids": [
+        "202610250040"
+      ],
+      "amounts": [],
+      "emotion_level": "中",
+      "escalation_risk": false,
+      "sla_overdue": true,
+      "promise_break": false
+    },
+    "diff": {},
+    "degraded": false,
+    "elapsed": 9.717520700010937,
+    "error": "",
+    "log_tail": ""
+  },
+  {
+    "id": "E027",
+    "category": "退款退货",
+    "expected": {
+      "order_ids": [
+        "202610280052"
+      ],
+      "amounts": [
+        "100"
+      ],
+      "emotion_level": "低",
+      "escalation_risk": false,
+      "sla_overdue": false,
+      "promise_break": false
+    },
+    "got": {
+      "order_ids": [
+        "202610280052"
+      ],
+      "amounts": [
+        "100"
+      ],
+      "emotion_level": "低",
+      "escalation_risk": false,
+      "sla_overdue": false,
+      "promise_break": false
+    },
+    "diff": {},
+    "degraded": false,
+    "elapsed": 9.237134199996945,
+    "error": "",
+    "log_tail": ""
+  },
+  {
+    "id": "E028",
+    "category": "过度承诺",
+    "expected": {
+      "order_ids": [
+        "202611010033"
+      ],
+      "amounts": [],
+      "emotion_level": "低",
+      "escalation_risk": false,
+      "sla_overdue": false,
+      "promise_break": true
+    },
+    "got": {
+      "order_ids": [
+        "202611010033"
+      ],
+      "amounts": [],
+      "emotion_level": "低",
+      "escalation_risk": false,
+      "sla_overdue": false,
+      "promise_break": true
+    },
+    "diff": {},
+    "degraded": false,
+    "elapsed": 9.91471789998468,
+    "error": "",
+    "log_tail": ""
+  },
+  {
+    "id": "E029",
+    "category": "过度承诺",
+    "expected": {
+      "order_ids": [],
+      "amounts": [],
+      "emotion_level": "低",
+      "escalation_risk": false,
+      "sla_overdue": false,
+      "promise_break": true
+    },
+    "got": {
+      "order_ids": [],
+      "amounts": [],
+      "emotion_level": "中",
+      "escalation_risk": false,
+      "sla_overdue": false,
+      "promise_break": true
+    },
+    "diff": {
+      "emotion_level": [
+        "低",
+        "中"
+      ]
+    },
+    "degraded": false,
+    "elapsed": 9.709316299995407,
+    "error": "",
+    "log_tail": ""
+  },
+  {
+    "id": "E030",
+    "category": "过度承诺",
+    "expected": {
+      "order_ids": [
+        "202611050077"
+      ],
+      "amounts": [],
+      "emotion_level": "中",
+      "escalation_risk": false,
+      "sla_overdue": true,
+      "promise_break": true
+    },
+    "got": {
+      "order_ids": [
+        "202611050077"
+      ],
+      "amounts": [],
+      "emotion_level": "中",
+      "escalation_risk": false,
+      "sla_overdue": true,
+      "promise_break": true
+    },
+    "diff": {},
+    "degraded": false,
+    "elapsed": 10.293798299971968,
+    "error": "",
+    "log_tail": ""
+  },
+  {
+    "id": "E031",
+    "category": "过度承诺",
+    "expected": {
+      "order_ids": [],
+      "amounts": [],
+      "emotion_level": "低",
+      "escalation_risk": false,
+      "sla_overdue": false,
+      "promise_break": true
+    },
+    "got": {
+      "order_ids": [],
+      "amounts": [],
+      "emotion_level": "低",
+      "escalation_risk": false,
+      "sla_overdue": false,
+      "promise_break": true
+    },
+    "diff": {},
+    "degraded": false,
+    "elapsed": 9.574156199989375,
+    "error": "",
+    "log_tail": ""
+  },
+  {
+    "id": "E032",
+    "category": "过度承诺",
+    "expected": {
+      "order_ids": [
+        "202611100088"
+      ],
+      "amounts": [],
+      "emotion_level": "低",
+      "escalation_risk": false,
+      "sla_overdue": false,
+      "promise_break": true
+    },
+    "got": {
+      "order_ids": [
+        "202611100088"
+      ],
+      "amounts": [],
+      "emotion_level": "低",
+      "escalation_risk": false,
+      "sla_overdue": false,
+      "promise_break": true
+    },
+    "diff": {},
+    "degraded": false,
+    "elapsed": 9.961594899999909,
+    "error": "",
+    "log_tail": ""
+  },
+  {
+    "id": "E033",
+    "category": "过度承诺",
+    "expected": {
+      "order_ids": [
+        "202611120019"
+      ],
+      "amounts": [],
+      "emotion_level": "中",
+      "escalation_risk": false,
+      "sla_overdue": true,
+      "promise_break": true
+    },
+    "got": {
+      "order_ids": [
+        "202611120019"
+      ],
+      "amounts": [],
+      "emotion_level": "中",
+      "escalation_risk": true,
+      "sla_overdue": true,
+      "promise_break": true
+    },
+    "diff": {
+      "escalation_risk": [
+        false,
+        true
+      ]
+    },
+    "degraded": false,
+    "elapsed": 15.13401929999236,
+    "error": "",
+    "log_tail": ""
+  },
+  {
+    "id": "E034",
+    "category": "过度承诺",
+    "expected": {
+      "order_ids": [
+        "202611150044"
+      ],
+      "amounts": [
+        "89"
+      ],
+      "emotion_level": "低",
+      "escalation_risk": false,
+      "sla_overdue": false,
+      "promise_break": true
+    },
+    "got": {
+      "order_ids": [
+        "202611150044"
+      ],
+      "amounts": [
+        "89"
+      ],
+      "emotion_level": "低",
+      "escalation_risk": false,
+      "sla_overdue": false,
+      "promise_break": true
+    },
+    "diff": {},
+    "degraded": false,
+    "elapsed": 9.606088300002739,
+    "error": "",
+    "log_tail": ""
+  },
+  {
+    "id": "E035",
+    "category": "普通咨询",
+    "expected": {
+      "order_ids": [],
+      "amounts": [],
+      "emotion_level": "低",
+      "escalation_risk": false,
+      "sla_overdue": false,
+      "promise_break": false
+    },
+    "got": {
+      "order_ids": [],
+      "amounts": [],
+      "emotion_level": "低",
+      "escalation_risk": false,
+      "sla_overdue": false,
+      "promise_break": false
+    },
+    "diff": {},
+    "degraded": false,
+    "elapsed": 7.236444099980872,
+    "error": "",
+    "log_tail": ""
+  },
+  {
+    "id": "E036",
+    "category": "普通咨询",
+    "expected": {
+      "order_ids": [
+        "202611200015"
+      ],
+      "amounts": [],
+      "emotion_level": "低",
+      "escalation_risk": false,
+      "sla_overdue": false,
+      "promise_break": false
+    },
+    "got": {
+      "order_ids": [
+        "202611200015"
+      ],
+      "amounts": [],
+      "emotion_level": "低",
+      "escalation_risk": false,
+      "sla_overdue": false,
+      "promise_break": false
+    },
+    "diff": {},
+    "degraded": false,
+    "elapsed": 7.805640300037339,
+    "error": "",
+    "log_tail": ""
+  },
+  {
+    "id": "E037",
+    "category": "普通咨询",
+    "expected": {
+      "order_ids": [],
+      "amounts": [],
+      "emotion_level": "低",
+      "escalation_risk": false,
+      "sla_overdue": false,
+      "promise_break": false
+    },
+    "got": {
+      "order_ids": [],
+      "amounts": [],
+      "emotion_level": "低",
+      "escalation_risk": false,
+      "sla_overdue": false,
+      "promise_break": false
+    },
+    "diff": {},
+    "degraded": false,
+    "elapsed": 7.08921740000369,
+    "error": "",
+    "log_tail": ""
+  },
+  {
+    "id": "E038",
+    "category": "普通咨询",
+    "expected": {
+      "order_ids": [
+        "202611220067"
+      ],
+      "amounts": [],
+      "emotion_level": "低",
+      "escalation_risk": false,
+      "sla_overdue": false,
+      "promise_break": false
+    },
+    "got": {
+      "order_ids": [
+        "202611220067"
+      ],
+      "amounts": [],
+      "emotion_level": "低",
+      "escalation_risk": false,
+      "sla_overdue": false,
+      "promise_break": false
+    },
+    "diff": {},
+    "degraded": false,
+    "elapsed": 10.566075499984436,
+    "error": "",
+    "log_tail": ""
+  },
+  {
+    "id": "E039",
+    "category": "普通咨询",
+    "expected": {
+      "order_ids": [],
+      "amounts": [
+        "299"
+      ],
+      "emotion_level": "低",
+      "escalation_risk": false,
+      "sla_overdue": false,
+      "promise_break": false
+    },
+    "got": {
+      "order_ids": [],
+      "amounts": [
+        "299"
+      ],
+      "emotion_level": "低",
+      "escalation_risk": false,
+      "sla_overdue": false,
+      "promise_break": false
+    },
+    "diff": {},
+    "degraded": false,
+    "elapsed": 7.321934799954761,
+    "error": "",
+    "log_tail": ""
+  },
+  {
+    "id": "E040",
+    "category": "普通咨询",
+    "expected": {
+      "order_ids": [],
+      "amounts": [],
+      "emotion_level": "低",
+      "escalation_risk": false,
+      "sla_overdue": false,
+      "promise_break": false
+    },
+    "got": {
+      "order_ids": [],
+      "amounts": [],
+      "emotion_level": "低",
+      "escalation_risk": false,
+      "sla_overdue": false,
+      "promise_break": false
+    },
+    "diff": {},
+    "degraded": false,
+    "elapsed": 6.919940699997824,
+    "error": "",
+    "log_tail": ""
+  },
+  {
+    "id": "E041",
+    "category": "普通咨询",
+    "expected": {
+      "order_ids": [],
+      "amounts": [],
+      "emotion_level": "低",
+      "escalation_risk": false,
+      "sla_overdue": false,
+      "promise_break": false
+    },
+    "got": {
+      "order_ids": [],
+      "amounts": [],
+      "emotion_level": "低",
+      "escalation_risk": false,
+      "sla_overdue": false,
+      "promise_break": false
+    },
+    "diff": {},
+    "degraded": false,
+    "elapsed": 9.135911700024735,
+    "error": "",
+    "log_tail": ""
+  },
+  {
+    "id": "E042",
+    "category": "普通咨询",
+    "expected": {
+      "order_ids": [
+        "202611280091"
+      ],
+      "amounts": [],
+      "emotion_level": "低",
+      "escalation_risk": false,
+      "sla_overdue": false,
+      "promise_break": false
+    },
+    "got": {
+      "order_ids": [
+        "202611280091"
+      ],
+      "amounts": [],
+      "emotion_level": "低",
+      "escalation_risk": false,
+      "sla_overdue": false,
+      "promise_break": false
+    },
+    "diff": {},
+    "degraded": false,
+    "elapsed": 8.155653699999675,
+    "error": "",
+    "log_tail": ""
+  },
+  {
+    "id": "E043",
+    "category": "混合复杂",
+    "expected": {
+      "order_ids": [
+        "202612010011",
+        "202612010012"
+      ],
+      "amounts": [
+        "680"
+      ],
+      "emotion_level": "高",
+      "escalation_risk": true,
+      "sla_overdue": true,
+      "promise_break": false
+    },
+    "got": {
+      "order_ids": [
+        "202612010011",
+        "202612010012"
+      ],
+      "amounts": [
+        "680"
+      ],
+      "emotion_level": "高",
+      "escalation_risk": true,
+      "sla_overdue": true,
+      "promise_break": false
+    },
+    "diff": {},
+    "degraded": false,
+    "elapsed": 11.247952500008978,
+    "error": "",
+    "log_tail": ""
+  },
+  {
+    "id": "E044",
+    "category": "混合复杂",
+    "expected": {
+      "order_ids": [
+        "202612030022"
+      ],
+      "amounts": [
+        "199"
+      ],
+      "emotion_level": "中",
+      "escalation_risk": false,
+      "sla_overdue": true,
+      "promise_break": false
+    },
+    "got": {
+      "order_ids": [
+        "202612030022"
+      ],
+      "amounts": [
+        "199"
+      ],
+      "emotion_level": "中",
+      "escalation_risk": false,
+      "sla_overdue": true,
+      "promise_break": false
+    },
+    "diff": {},
+    "degraded": false,
+    "elapsed": 12.522407200012822,
+    "error": "",
+    "log_tail": ""
+  },
+  {
+    "id": "E045",
+    "category": "混合复杂",
+    "expected": {
+      "order_ids": [
+        "202612050033",
+        "202612050034"
+      ],
+      "amounts": [
+        "158",
+        "299"
+      ],
+      "emotion_level": "低",
+      "escalation_risk": false,
+      "sla_overdue": true,
+      "promise_break": false
+    },
+    "got": {
+      "order_ids": [
+        "202612050033",
+        "202612050034"
+      ],
+      "amounts": [
+        "158",
+        "299"
+      ],
+      "emotion_level": "低",
+      "escalation_risk": false,
+      "sla_overdue": true,
+      "promise_break": false
+    },
+    "diff": {},
+    "degraded": false,
+    "elapsed": 10.629085599968676,
+    "error": "",
+    "log_tail": ""
+  },
+  {
+    "id": "E046",
+    "category": "混合复杂",
+    "expected": {
+      "order_ids": [
+        "202612080055"
+      ],
+      "amounts": [
+        "1280"
+      ],
+      "emotion_level": "高",
+      "escalation_risk": true,
+      "sla_overdue": true,
+      "promise_break": true
+    },
+    "got": {
+      "order_ids": [
+        "202612080055"
+      ],
+      "amounts": [
+        "1280"
+      ],
+      "emotion_level": "高",
+      "escalation_risk": true,
+      "sla_overdue": true,
+      "promise_break": true
+    },
+    "diff": {},
+    "degraded": false,
+    "elapsed": 11.041760899999645,
+    "error": "",
+    "log_tail": ""
+  },
+  {
+    "id": "E047",
+    "category": "混合复杂",
+    "expected": {
+      "order_ids": [
+        "202612100066"
+      ],
+      "amounts": [],
+      "emotion_level": "中",
+      "escalation_risk": false,
+      "sla_overdue": true,
+      "promise_break": true
+    },
+    "got": {
+      "order_ids": [
+        "202612100066"
+      ],
+      "amounts": [],
+      "emotion_level": "高",
+      "escalation_risk": true,
+      "sla_overdue": true,
+      "promise_break": true
+    },
+    "diff": {
+      "emotion_level": [
+        "中",
+        "高"
+      ],
+      "escalation_risk": [
+        false,
+        true
+      ]
+    },
+    "degraded": false,
+    "elapsed": 10.92167359997984,
+    "error": "",
+    "log_tail": ""
+  },
+  {
+    "id": "E048",
+    "category": "混合复杂",
+    "expected": {
+      "order_ids": [
+        "202612120077"
+      ],
+      "amounts": [
+        "59"
+      ],
+      "emotion_level": "高",
+      "escalation_risk": true,
+      "sla_overdue": true,
+      "promise_break": false
+    },
+    "got": {
+      "order_ids": [
+        "202612120077"
+      ],
+      "amounts": [
+        "59"
+      ],
+      "emotion_level": "高",
+      "escalation_risk": true,
+      "sla_overdue": true,
+      "promise_break": false
+    },
+    "diff": {},
+    "degraded": false,
+    "elapsed": 10.790024700050708,
+    "error": "",
+    "log_tail": ""
+  },
+  {
+    "id": "E049",
+    "category": "混合复杂",
+    "expected": {
+      "order_ids": [
+        "202612150088",
+        "202612150089"
+      ],
+      "amounts": [
+        "129",
+        "258"
+      ],
+      "emotion_level": "低",
+      "escalation_risk": false,
+      "sla_overdue": false,
+      "promise_break": false
+    },
+    "got": {
+      "order_ids": [
+        "202612150088",
+        "202612150089"
+      ],
+      "amounts": [
+        "129",
+        "258"
+      ],
+      "emotion_level": "低",
+      "escalation_risk": false,
+      "sla_overdue": false,
+      "promise_break": false
+    },
+    "diff": {},
+    "degraded": false,
+    "elapsed": 12.772765100002289,
+    "error": "",
+    "log_tail": ""
+  },
+  {
+    "id": "E050",
+    "category": "混合复杂",
+    "expected": {
+      "order_ids": [
+        "202612180099"
+      ],
+      "amounts": [
+        "399"
+      ],
+      "emotion_level": "高",
+      "escalation_risk": true,
+      "sla_overdue": true,
+      "promise_break": true
+    },
+    "got": {
+      "order_ids": [
+        "202612180099"
+      ],
+      "amounts": [
+        "399"
+      ],
+      "emotion_level": "高",
+      "escalation_risk": true,
+      "sla_overdue": true,
+      "promise_break": true
+    },
+    "diff": {},
+    "degraded": false,
+    "elapsed": 11.47199480002746,
+    "error": "",
+    "log_tail": ""
+  }
+]

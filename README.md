@@ -88,6 +88,22 @@ docker run -d -p 8000:8000 -e LLM_API_KEY=sk-xxx cs-agent-api
 - **降级提示**：报告尾注「部分规则兜底」或接口 `degraded: true`，表示结果含规则兜底成分，建议人工复核
 - **演示入口**：用 `api.py` 或 `main.py`；不要运行 `demo_辅助/langchain_version.py`（仅作对照，依赖多且无离线模式）
 
+## 评测与迭代
+
+`eval/` 内含 50 条人工标注客服工单（`cases.json`）与零依赖阅卷脚本（`evaluate.py`），量化准确率与降级率：
+
+```bash
+python eval/evaluate.py                  # 在线跑 50 条，输出 eval/result.md
+python eval/evaluate.py --offline        # 离线规则基线
+```
+
+| 版本 | 用例级准确率 | 字段级准确率 | 升级风险准确率 | 物流催促类 |
+|---|---:|---:|---:|---:|
+| v1 基线 | 72.0% | 93.3% | 84.0% | 10.0% |
+| v2 收紧 `risk_detect` Prompt | **82.0%** | **96.0%** | **98.0%** | **70.0%** |
+
+改动与前后对比见 `eval/README.md`、`eval/result_baseline.md`、`eval/result.md`。
+
 ## 更多资料
 
 讲解与面试材料统一放在 `demo_辅助/`：`代码详解.md`、`面试讲解稿.md`、`简历项目介绍.md`、`ReAct对照说明.md`、`langchain_version.py`。

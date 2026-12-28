@@ -27,6 +27,8 @@ BASE_URL = os.getenv("LLM_BASE_URL", "https://api.deepseek.com/v1").strip()
 MODEL = os.getenv("LLM_MODEL", "deepseek-chat").strip()
 TIMEOUT = float(os.getenv("LLM_TIMEOUT", "20"))
 MAX_RETRIES = int(os.getenv("LLM_MAX_RETRIES", "2"))
+# 可选：设置后固定采样温度（如评测脚本设为 "0" 以获得可复现结果）；默认不传，保持线上行为不变
+TEMPERATURE = os.getenv("LLM_TEMPERATURE", "").strip()
 
 
 def is_online() -> bool:
@@ -55,6 +57,8 @@ def chat(
 
     client = _get_client()
     kwargs: dict[str, Any] = {"model": MODEL, "messages": messages}
+    if TEMPERATURE:
+        kwargs["temperature"] = float(TEMPERATURE)
     if tools:
         kwargs["tools"] = tools
         kwargs["tool_choice"] = tool_choice

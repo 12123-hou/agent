@@ -76,6 +76,7 @@ docker run -d -p 8000:8000 -e LLM_API_KEY=sk-xxx cs-agent-api
 | `LLM_BASE_URL` | `https://api.deepseek.com/v1` | OpenAI 兼容端点 |
 | `LLM_MODEL` | `deepseek-chat` | 模型名 |
 | `LLM_TIMEOUT` / `LLM_MAX_RETRIES` | `20` / `2` | 单次超时（秒）/ 重试次数 |
+| `LLM_TEMPERATURE` | 空 | 可选；设为 `0` 固定采样温度（评测脚本自动设置，保证结果可复现） |
 | `SERVICE_API_KEY` | 空 | 设置后接口需带 `X-API-Key` 头；留空 = 免鉴权 |
 | `MAX_CONCURRENCY` / `REQUEST_TIMEOUT` | `4` / `120` | 并发上限 / 单次分析总超时（秒） |
 | `MAX_TEXT_CHARS` / `MAX_FILE_BYTES` | `20000` / `1048576` | 输入字符上限 / 上传文件字节上限 |

@@ -73,4 +73,13 @@
 
 ## 运行评测
 
-见 `eval/evaluate.py`（待实现）：逐条取 `text` 调用 `run_agent()`，解析报告字段与 `expected` 比对，输出逐条结果、总体准确率、分类准确率与降级率。
+`eval/evaluate.py` 是阅卷脚本：逐条取 `text` 调用 `run_agent()`，解析报告字段与 `expected` 比对，输出总体/逐字段/分类准确率、降级率、耗时与失败明细，并写入 `eval/result.md`。
+
+```bash
+python eval/evaluate.py                  # 跑全 50 条在线模型，输出 eval/result.md
+python eval/evaluate.py --limit 5        # 先跑前 5 条快速验证
+python eval/evaluate.py --offline        # 强制离线规则模式，跑规则基线对比
+python eval/evaluate.py --json-out eval/result_detail.json   # 额外导出逐条明细
+```
+
+脚本会在导入业务模块前自动设置 `LLM_TEMPERATURE=0` 固定采样温度。注意：即便固定为 0，该模型端点仍存在少量非确定性（同一条用例多次运行偶有差异），因此单次报告应视为基线快照；跨版本对比建议在相同条件下多跑几轮取均值。

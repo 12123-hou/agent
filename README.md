@@ -101,6 +101,20 @@ docker run -d -p 8000:8000 -e LLM_API_KEY=sk-xxx cs-agent-api
 # 镜像监听 ${PORT:-8000}，任何支持 Docker 的平台都能直接跑
 ```
 
+**临时公网演示（免注册，面试现场救急）**
+
+不注册任何云平台时，可用 Windows 自带 OpenSSH 开一条 60 分钟临时隧道，无需账号：
+
+```powershell
+# 终端 1：启动本地网页服务
+python api.py
+
+# 终端 2：开临时隧道，输出 https://xxxx.run.pinggy-free.link
+ssh -tt -o StrictHostKeyChecking=no -o ServerAliveInterval=30 -p 443 -R0:localhost:8000 a.pinggy.io
+```
+
+免费版域名随机、60 分钟后过期、关闭终端即失效，适合当场演示，不适合写进简历长期链接。若 `cloudflared tunnel --url http://localhost:8000` 返回 429（出口 IP 被限流），直接用本方式即可。
+
 ## 环境变量
 
 | 变量 | 默认值 | 说明 |
